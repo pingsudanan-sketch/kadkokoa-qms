@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kad Kokoa QMS Documents</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Kad Kokoa QMS Documents — ระบบควบคุมเอกสารคุณภาพภายในบริษัท สลับภาษาไทย/อังกฤษได้ (Document Control, bilingual Thai/English) สำหรับโรงงานอาหารสองสาขา: ทะเบียนเอกสารควบคุม (Master List) แยกรายการที่รอจัดทำไฟล์ พร้อมรหัสเอกสารอัตโนมัติ, Rev, วันที่มีผล และวันครบทบทวน. ผู้ใช้ยื่นคำขอออก แก้ไข หรือยกเลิกเอกสาร (DAR) ให้ผู้ควบคุมเอกสารอนุมัติ ดูประวัติการแก้ไข แนบไฟล์ และติดตามสำเนาควบคุมที่แจกจ่าย. หน้าตาเป็นแอปตารางสีโกโก้ คล้ายระบบ DMS ของงาน GMP / HACCP / ISO 22000.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: เรียบ ชัด น่าเชื่อถือ แบบงานระบบคุณภาพของโรงงานอาหาร
+   IDEA: แฟ้มทะเบียนเอกสารควบคุม (Master List) ของฝ่าย QA พร้อมตราสำเนาควบคุม
+   PICTURE: ตัวทะเบียนที่ใช้งานได้จริงอยู่บนสุด ใต้แถบหัวสีโกโก้ และลิ้นชักรายละเอียด
+   COLOUR and TYPE: พื้นขาว แถบโกโก้เข้ม อำพันฝักโกโก้ = KK ราสเบอร์รี่ = KKCC; Anuphan + IBM Plex Sans Thai
+   LAYOUT: หัว+สาขา, แท็บ, ตัวเลขสรุป, เครื่องมือกรอง, ตาราง; ลิ้นชักขวา; จอแคบซ้อนเป็นการ์ด */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15100d);--ink:light-dark(#22160f,#f2ebe6);--mute:light-dark(#6d5c53,#b4a59d);--line:light-dark(#e9e0da,#382c26);--panel:light-dark(#f7f2ef,#1f1814);--cocoa:light-dark(#3a2219,#2a1912);--kk:light-dark(#a9571a,#e49a57);--cc:light-dark(#a3264d,#ea829f);--ok:light-dark(#1c7356,#62cfa2);--warn:light-dark(#9a6207,#e8b04f);--bad:light-dark(#b42318,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500;white-space:nowrap}
+.btn.pri{background:var(--cocoa);border-color:var(--cocoa);color:#fff}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--kk);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--cocoa);color:#fff;padding:14px max(4vw,16px) 0}
+.row1{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;max-width:1320px;margin:auto}
+.brand{display:flex;gap:12px;align-items:center}.brand svg{width:44px;height:44px;flex:none}
+.brand h1{font-size:22px}.brand small{display:block;color:#e6d3c8;font-size:13px}
+.seg{display:flex;background:rgba(255,255,255,.1);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;color:#f1e4dc;min-height:40px;padding:0 14px;border-radius:9px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:#2a1810;font-weight:600}
+.seg button b{font-weight:600}.seg button span{opacity:.75;font-size:13px;margin-left:6px}
+@media(max-width:600px){.seg{width:100%;display:grid;grid-template-columns:auto 1fr 1fr}.seg button span{display:none}#who{text-align:left!important}}
+.rt{display:flex;gap:14px;align-items:center}.lang{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:10px;overflow:hidden;background:none;padding:0;cursor:pointer;min-height:40px}.lang b{padding:0 12px;line-height:38px;color:#e6d3c8;font-size:14px}html[lang=th] .lang [data-l=th],html[lang=en] .lang [data-l=en]{background:#fff;color:#2a1810}
+.hlnk{background:none;border:1px solid rgba(255,255,255,.35);color:#f1e4dc;border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer;font:inherit;font-size:14px}
+#who{font-size:13px;color:#e6d3c8;text-align:right}#who b{color:#fff;font-weight:500;display:block;font-size:14px}#who span{display:block}
+.tabs{display:flex;gap:4px;max-width:1320px;margin:14px auto 0;overflow-x:auto}
+.tabs a{flex:none;color:#e6d3c8;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:500}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.cnt.pc2{background:#8a6d3b}.cnt{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:var(--cc);color:#fff;font-size:12px;text-align:center;margin-left:6px;line-height:22px}
+#banner{max-width:1320px;margin:12px auto 0;padding:0 max(4vw,16px)}#banner p{margin:0;padding:10px 14px;border-radius:10px;background:var(--panel);font-size:14px;color:var(--mute)}
+</style>
+<header class="top">
+  <div class="row1">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="12" ry="20" transform="rotate(28 24 24)" fill="#c46a26"/><ellipse cx="22" cy="21" rx="5" ry="13" transform="rotate(28 24 24)" fill="#e39a57" opacity=".55"/><path d="M14 9q10 15 20 30M19 6q9 16 17 30M10 13q11 15 21 29" stroke="#7a3a12" stroke-width="1.4" fill="none" opacity=".6"/><path d="M33 5l4-3" stroke="#6b8f3c" stroke-width="3" stroke-linecap="round"/></svg>
+      <div><h1>Kad Kokoa QMS Documents</h1><small>ระบบควบคุมเอกสารคุณภาพ · KK · KKCC</small></div>
+    </div>
+    <div class="seg" id="seg" role="group" aria-label="เลือกสาขา">
+      <button data-b="ALL"><b>ทั้งหมด</b></button>
+      <button data-b="KK"><b>KK</b><span>กาดโกโก้</span></button>
+      <button data-b="KKCC"><b>KKCC</b><span>ช็อกโกแลต คาเฟ่</span></button>
+    </div>
+    <div class="rt"><div id="who"></div><button class="hlnk" id="logout" type="button" hidden>ออกจากระบบ</button><button class="lang" id="lang" type="button" aria-label="สลับภาษา"><b data-l="th">TH</b><b data-l="en">EN</b></button></div>
+  </div>
+  <nav class="tabs">
+    <a href="#register">ทะเบียนเอกสาร</a>
+    <a href="#pending">รอจัดทำไฟล์<span class="cnt pc2" id="pdcnt" hidden></span></a>
+    <a href="#requests">คำขอเอกสาร (DAR)<span class="cnt" id="pcnt" hidden></span></a>
+    <a href="#review">แผนทบทวนเอกสาร</a>
+    <a href="#users" id="tabUsers" hidden>ผู้ใช้งาน<span class="cnt" id="ucnt" hidden></span></a>
+  </nav>
+</header>
+<div id="banner"></div>
+
+<style>
+main{max-width:1320px;margin:auto;padding:20px max(4vw,16px) 64px}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-block:1px solid var(--line);margin-bottom:20px}
+.stat{padding:14px 16px;border-left:1px solid var(--line);background:none;border-top:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer}
+.stat:first-child{border-left:0}.stat b{display:block;font:600 clamp(28px,4vw,40px)/1.1 Anuphan,sans-serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--mute)}.stat.warn b{color:var(--warn)}.stat.bad b{color:var(--bad)}.stat.ok b{color:var(--ok)}.stat.pend b{color:#8a6d3b}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-left:0;border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}.stat:nth-child(even){border-left:1px solid var(--line)}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input,.tools select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+.tools input[type=search]{flex:1 1 240px}.tools .sp{flex:1}
+table.list{width:100%;border-collapse:collapse}
+.list th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.list td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.list tbody tr{cursor:pointer}.list tbody tr:hover{background:var(--panel)}
+.code{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tt{font-weight:500}.sub{display:block;font-size:13px;color:var(--mute)}
+.br{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;color:#fff;margin-right:6px;vertical-align:1px}
+.br-KK{background:var(--kk)}.br-KKCC{background:var(--cc)}
+.pill{display:inline-block;font-size:13px;padding:2px 10px;border-radius:20px;white-space:nowrap;border:1px solid currentColor}
+.s-pending{color:light-dark(#8a6d3b,#d9b778);border-style:dashed}.s-active,.s-approved{color:var(--ok)}.s-draft{color:var(--mute)}.s-revising,.s-pending{color:var(--warn)}.s-obsolete,.s-rejected{color:var(--bad)}
+.d-bad{color:var(--bad);font-weight:600}.d-warn{color:var(--warn);font-weight:600}
+.nowrap{white-space:nowrap}.num{text-align:right;font-variant-numeric:tabular-nums}
+.empty{padding:48px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.empty h3{color:var(--ink);font-size:20px;margin-bottom:6px}
+.grp{margin:28px 0 8px;font-size:20px;display:flex;gap:10px;align-items:baseline}.grp small{font:400 14px "IBM Plex Sans Thai",system-ui,sans-serif;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.rsel{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);font-size:15px}.rsel.rp{border-color:var(--warn);color:var(--warn)}
+.pendhead{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;padding:16px 18px;border:2px dashed light-dark(#c9ab72,#6b5733);border-radius:14px;background:light-dark(#fdf8ee,#1f1a12);margin-bottom:8px}
+.pendhead input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px;flex:0 1 320px}
+.list.pend td{color:var(--mute)}.list.pend .code{color:var(--ink)}.list.pend .tt{color:var(--ink);font-weight:400}
+.pendbar{margin:12px 0;padding:10px 14px;border:2px dashed light-dark(#c9ab72,#6b5733);border-radius:12px;background:light-dark(#fdf8ee,#1f1a12);font-size:14px}
+</style>
+<main>
+  <section id="v-register">
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="ค้นหารหัส ชื่อเอกสาร หรือผู้รับผิดชอบ" aria-label="ค้นหา">
+      <select id="fType" aria-label="ประเภท"></select>
+      <select id="fDept" aria-label="แผนก"></select>
+      <select id="fStatus" aria-label="สถานะ"></select>
+      <button class="btn" id="csv" type="button">คัดลอก CSV</button>
+      <button class="btn" id="exp" type="button" hidden>ส่งออกข้อมูลทั้งหมด (.zip)</button>
+      <button class="btn" id="imp" type="button" hidden>นำเข้าข้อมูล (.zip)</button><input type="file" id="impf" accept=".zip" hidden>
+      <button class="btn pri" id="addDoc" type="button">+ เพิ่มเอกสาร</button>
+    </div>
+    <div id="regBody"></div>
+  </section>
+  <section id="v-pending" hidden>
+    <div class="pendhead">
+      <div><h2 style="font-size:24px">รายชื่อเอกสารที่รอจัดทำไฟล์</h2>
+      <p class="sub" style="margin:4px 0 0">ชื่อเอกสารจากบัญชีรายชื่อเอกสาร FM-DC-02 (Master List) ที่ยังไม่มีไฟล์ในระบบ ยังไม่นับเป็นเอกสารใช้งาน และไม่อยู่ในแผนทบทวน</p></div>
+      <input type="search" id="pq" placeholder="ค้นหารหัสหรือชื่อเอกสาร" aria-label="ค้นหาเอกสารรอจัดทำไฟล์">
+    </div>
+    <div id="pendBody"></div>
+  </section>
+  <section id="v-requests" hidden>
+    <div class="tools">
+      <h2 style="font-size:24px">คำขอออก / แก้ไข / ยกเลิกเอกสาร</h2><span class="sp"></span>
+      <select id="fReq" aria-label="สถานะคำขอ"><option value="pending">รออนุมัติ</option><option value="">ทั้งหมด</option><option value="approved">อนุมัติแล้ว</option><option value="rejected">ไม่อนุมัติ</option></select>
+      <button class="btn pri" id="addReq" type="button">+ ยื่นคำขอ</button>
+    </div>
+    <div id="reqBody"></div>
+    <p class="note">ผู้ใช้งานทุกคนยื่นคำขอได้ ผู้ควบคุมเอกสาร (DC) เป็นผู้อนุมัติและปรับทะเบียน</p>
+  </section>
+  <section id="v-review" hidden>
+    <h2 style="font-size:24px">แผนทบทวนเอกสาร</h2>
+    <p class="sub" style="margin:4px 0 0">เอกสารที่ใช้งานอยู่และครบกำหนดทบทวนภายใน 90 วัน เรียงตามวันที่ใกล้ที่สุด</p>
+    <div id="revBody"></div>
+  </section>
+  <section id="v-users" hidden>
+    <div class="tools"><h2 style="font-size:24px">ผู้ใช้งานและสิทธิ์</h2><span class="sp"></span></div>
+    <p class="sub" style="margin:0 0 12px">พนักงานสมัครเองจากหน้าเข้าสู่ระบบ แล้วผู้ควบคุมเอกสาร (DC) กำหนดสิทธิ์ที่นี่ · ตั้งเป็น “รออนุมัติ” เพื่อปิดการเข้าถึง</p>
+    <div id="usrBody"></div>
+  </section>
+</main>
+
+<style>
+#scrim{position:fixed;inset:0;background:rgba(20,10,5,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+#scrim.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(620px,100vw);background:var(--bg);box-shadow:-12px 0 40px rgba(0,0,0,.18);transform:translateX(102%);transition:transform .22s ease;overflow-y:auto;padding:22px clamp(16px,3vw,28px) 40px}
+#drawer.on{transform:none}
+.dh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.dh h2{font-size:clamp(22px,3vw,28px);margin-top:6px}
+.x{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:none;font-size:22px;cursor:pointer;flex:none}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:18px 0;padding:16px;background:var(--panel);border-radius:12px}
+.meta dt{font-size:13px;color:var(--mute)}.meta dd{margin:0;font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.file{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.file a,.lnk{color:var(--ink);font-weight:500}.lnk{background:none;border:0;padding:0;font:inherit;font-weight:500;text-decoration:underline;cursor:pointer;text-align:left}.fl{display:flex;flex-direction:column;gap:8px;width:100%}.fb{display:flex;flex-wrap:wrap;gap:8px}
+#drawer h3{font-size:18px;margin:26px 0 8px}
+.mini{width:100%;border-collapse:collapse;font-size:14px}.mini th{text-align:left;color:var(--mute);font-weight:500;border-bottom:1px solid var(--ink);padding:6px 8px}.mini td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.stamp{display:inline-block;border:2px solid var(--cc);color:var(--cc);font-weight:600;font-size:12px;padding:0 6px;border-radius:4px;transform:rotate(-3deg)}
+.inl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.inl input{flex:1 1 180px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);font-size:16px}
+dialog{border:0;border-radius:16px;padding:0;width:min(640px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,10,5,.45)}
+dialog form{padding:22px clamp(16px,3vw,28px)}dialog h2{font-size:22px;margin-bottom:14px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.fg .w{grid-column:1/-1}
+@media(max-width:520px){.fg,.meta{grid-template-columns:minmax(0,1fr)}}
+.fg label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.fg input,.fg select,.fg textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:16px;color:var(--ink)}
+.fg textarea{min-height:84px;resize:vertical}
+.fa{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+#vw[hidden]{display:none!important}#vw{position:fixed;inset:0;z-index:8;background:#2b2320;display:flex;flex-direction:column}
+.vbar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line)}.vbar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50vw}.vbar .sp{flex:1}
+#vb{flex:1;overflow:auto;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:12px}
+#vb canvas,#vb img{max-width:none;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.4)}#vb .msg{color:#f2ebe6;padding:40px;text-align:center}
+[hidden]{display:none!important}
+#gate{position:fixed;inset:0;z-index:9;background:var(--cocoa);display:grid;place-items:center;padding:16px;overflow:auto}#gate[hidden]{display:none}
+.gbox{background:var(--bg);border-radius:18px;padding:28px clamp(18px,4vw,36px);width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center}
+.gbox h2{font-size:24px;margin:8px 0 6px}.gbox form{display:grid;gap:12px;margin:18px 0 10px;text-align:left}
+.gbox label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}.gbox input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:16px;color:var(--ink)}
+.gbox .btn{width:100%}.glinks{display:grid;gap:10px;justify-items:center}.glang{margin-top:16px;font-size:13px}#gmsg.err{color:var(--bad)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;transition:transform .2s;max-width:90vw;z-index:9}
+#toast.on{transform:translateX(-50%)}
+</style>
+<div id="scrim"></div>
+<aside id="drawer" aria-label="รายละเอียดเอกสาร"></aside>
+<dialog id="dlg"><form id="frm" method="dialog"></form></dialog>
+<div id="vw" hidden><div class="vbar"><b id="vt"></b><span id="vp" class="sub"></span><span class="sp"></span><button class="btn sm" id="vzo" aria-label="ย่อ">−</button><button class="btn sm" id="vzi" aria-label="ขยาย">+</button><button class="btn sm" data-dl="pdf">ดาวน์โหลด</button><button class="x" id="vx" aria-label="ปิด">×</button></div><div id="vb"></div></div>
+<div id="gate" hidden><div class="gbox">
+  <svg viewBox="0 0 48 48" aria-hidden="true" width="52" height="52"><ellipse cx="24" cy="24" rx="12" ry="20" transform="rotate(28 24 24)" fill="#c46a26"/><ellipse cx="22" cy="21" rx="5" ry="13" transform="rotate(28 24 24)" fill="#e39a57" opacity=".55"/><path d="M33 5l4-3" stroke="#6b8f3c" stroke-width="3" stroke-linecap="round"/></svg>
+  <h2>Kad Kokoa QMS Documents</h2>
+  <p class="sub" id="gmsg"></p>
+  <form id="gf" novalidate>
+    <label data-g="signup">ชื่อ-นามสกุล<input name="name" autocomplete="name"></label>
+    <label data-g="login signup forgot">อีเมล<input name="email" type="email" autocomplete="email"></label>
+    <label data-g="login signup recover">รหัสผ่าน<input name="password" type="password" autocomplete="current-password" minlength="6"></label>
+    <button class="btn pri" type="submit" id="gsb" data-g="login signup forgot recover"></button>
+  </form>
+  <div class="glinks">
+    <button class="lnk" type="button" data-gto="signup" data-g="login">ยังไม่มีบัญชี? สมัครใช้งาน</button>
+    <button class="lnk" type="button" data-gto="forgot" data-g="login">ลืมรหัสผ่าน</button>
+    <button class="lnk" type="button" data-gto="login" data-g="signup forgot">กลับไปหน้าเข้าสู่ระบบ</button>
+    <button class="btn" type="button" id="grefresh" data-g="pending">ตรวจสอบอีกครั้ง</button>
+    <button class="btn" type="button" id="gout" data-g="pending">ออกจากระบบ</button>
+  </div>
+  <div class="glang"><button class="lnk" type="button" id="glang">TH / EN</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+/* i18n: Thai is the source language; English is applied to rendered text. */
+const EN={
+'ทั้งหมด':'All','กาดโกโก้':'Kad Kokoa','ช็อกโกแลต คาเฟ่':'Chocolate Café','เลือกสาขา':'Select branch',
+'ทะเบียนเอกสาร':'Document Register','รอจัดทำไฟล์':'Awaiting File','คำขอเอกสาร (DAR)':'Requests (DAR)','แผนทบทวนเอกสาร':'Review Plan',
+'ค้นหารหัส ชื่อเอกสาร หรือผู้รับผิดชอบ':'Search code, title or owner','ค้นหา':'Search','ประเภท':'Type','แผนก':'Department','สถานะ':'Status',
+'คัดลอก CSV':'Copy CSV','+ เพิ่มเอกสาร':'+ Add document',
+'รายชื่อเอกสารที่รอจัดทำไฟล์':'Documents awaiting a file',
+'ชื่อเอกสารจากบัญชีรายชื่อเอกสาร FM-DC-02 (Master List) ที่ยังไม่มีไฟล์ในระบบ ยังไม่นับเป็นเอกสารใช้งาน และไม่อยู่ในแผนทบทวน':'Titles from the FM-DC-02 Master List that have no file in the system yet. They are not counted as active documents and are not in the review plan.',
+'ค้นหารหัสหรือชื่อเอกสาร':'Search code or title','ค้นหาเอกสารรอจัดทำไฟล์':'Search documents awaiting a file',
+'คำขอออก / แก้ไข / ยกเลิกเอกสาร':'New / revise / cancel requests','สถานะคำขอ':'Request status',
+'รออนุมัติ':'Pending','อนุมัติแล้ว':'Approved','ไม่อนุมัติ':'Rejected','+ ยื่นคำขอ':'+ New request',
+'ผู้ใช้งานทุกคนยื่นคำขอได้ ผู้ควบคุมเอกสาร (DC) เป็นผู้อนุมัติและปรับทะเบียน':'Anyone can submit a request. The Document Controller (DC) approves and updates the register.',
+'เอกสารที่ใช้งานอยู่และครบกำหนดทบทวนภายใน 90 วัน เรียงตามวันที่ใกล้ที่สุด':'Active documents due for review within 90 days, soonest first',
+'รายละเอียดเอกสาร':'Document details','ย่อ':'Zoom out','ขยาย':'Zoom in','ดาวน์โหลด':'Download','ปิด':'Close',
+'คู่มือคุณภาพ':'Quality Manual','ขั้นตอนการดำเนินงาน':'Quality Procedure','คู่มือการปฏิบัติงาน':'Work Instruction','เอกสารสนับสนุน':'Supporting Document','แบบฟอร์ม / บันทึก':'Form / Record','เอกสารภายนอก':'External Document',
+'ควบคุมเอกสาร':'Document Control','ผู้บริหาร / MR':'Management / MR','ประกันคุณภาพ':'Quality Assurance','ควบคุมคุณภาพ':'Quality Control','ผลิต':'Production','คลังสินค้า':'Warehouse','จัดซื้อ':'Purchasing','ซ่อมบำรุง':'Maintenance','บุคคล':'Human Resources','ทีม HACCP':'HACCP Team','การตลาด':'Marketing','ขาย / หน้าร้าน':'Sales / Shop','บัญชี':'Accounting',
+'กาดโกโก้ ช็อกโกแลต คาเฟ่':'Kad Kokoa Chocolate Café',
+'ฉบับร่าง':'Draft','ใช้งาน':'Active','ระหว่างแก้ไข':'Under revision','ยกเลิก':'Obsolete',
+'ขอออกเอกสารใหม่':'New document','ขอแก้ไขเอกสาร':'Revise document','ขอยกเลิกเอกสาร':'Cancel document',
+'คุณ':'You','ผู้ใช้':'User',
+'บันทึกไม่สำเร็จ — อาจไม่มีสิทธิ์แก้ไข':'Could not save — you may not have edit rights','ลบไม่สำเร็จ — อาจไม่มีสิทธิ์':'Could not delete — you may not have rights',
+'อัปโหลดไฟล์ไม่สำเร็จ':'Upload failed','ไฟล์ต้นฉบับรองรับเฉพาะ .docx และ .xlsx':'Working files must be .docx or .xlsx','อัปโหลดไฟล์ต้นฉบับไม่สำเร็จ':'Working file upload failed',
+'กำลังเปิดไฟล์…':'Opening file…','เปิดไฟล์ในหน้านี้ไม่ได้ — กด “ดาวน์โหลด” เพื่อเปิดด้วยโปรแกรมในเครื่อง':'This file cannot be shown here — use “Download” to open it on your device',
+'กำลังเตรียมไฟล์…':'Preparing file…','ยกเลิกการดาวน์โหลด':'Download cancelled','มีหน้าต่างดาวน์โหลดเปิดอยู่ ลองอีกครั้ง':'A download prompt is already open — try again',
+'แอปนี้บันทึกไฟล์ไม่ได้ เปิดหน้าเว็บในเบราว์เซอร์หรือคอมพิวเตอร์':'This app cannot save files — open the page in a browser or on a computer','ดาวน์โหลดไม่สำเร็จ':'Download failed',
+'กำลังโหลด…':'Loading…','ผู้ควบคุมเอกสาร (DC)':'Document Controller (DC)','ผู้ใช้งาน':'User','อนุมัติและแก้ไขทะเบียนได้':'Can approve and edit the register','ดูเอกสารและยื่นคำขอได้':'Can view documents and submit requests',
+'เอกสารที่ใช้งาน':'Active documents','ร่าง / ระหว่างแก้ไข':'Draft / under revision','คำขอรออนุมัติ':'Pending requests','ครบทบทวนใน 30 วัน':'Review due in 30 days','เกินกำหนดทบทวน':'Review overdue',
+'กำลังโหลดทะเบียนเอกสาร…':'Loading the register…','ยังไม่มีเอกสารในทะเบียน':'The register is empty',
+'กด “+ เพิ่มเอกสาร” เพื่อลงทะเบียนเอกสารฉบับแรก':'Press “+ Add document” to register the first document',
+'ผู้ควบคุมเอกสารยังไม่ได้ลงทะเบียนเอกสาร คุณยื่นคำขอออกเอกสารใหม่ได้ที่แท็บคำขอ':'No documents yet. You can request a new document in the Requests tab.',
+'ไม่พบเอกสารตามเงื่อนไข':'No documents match','ลองล้างคำค้นหรือตัวกรอง':'Try clearing the search or filters',
+'รหัสเอกสาร':'Document code','ชื่อเอกสาร':'Title','วันที่มีผล':'Effective','ทบทวนถัดไป':'Next review',
+'ลบข้อมูลตัวอย่างทั้งหมด':'Delete all sample data','ไม่มีเอกสารที่รอจัดทำไฟล์':'No documents awaiting a file','ทุกรายการใน Master List มีไฟล์ในระบบแล้ว':'Every Master List item has a file',
+'Rev / วันที่ตาม Master':'Rev / date per Master','หมายเหตุใน Master':'Master List remarks',
+'ไม่มีคำขอรออนุมัติ':'No pending requests','ยังไม่มีคำขอ':'No requests yet','กด “+ ยื่นคำขอ” เพื่อขอออก แก้ไข หรือยกเลิกเอกสาร':'Press “+ New request” to request a new, revised or cancelled document',
+'วันที่ยื่น':'Submitted','คำขอ':'Request','เอกสาร':'Document','เหตุผล':'Reason','ผู้ขอ':'Requested by','ใหม่':'New','อนุมัติ':'Approve','ถอนคำขอ':'Withdraw',
+'ภายใน 30 วัน':'Within 30 days','31 – 90 วัน':'31 – 90 days','ไม่มีเอกสารครบทบทวนใน 90 วัน':'Nothing due for review in 90 days','ทุกฉบับยังอยู่ในรอบทบทวน':'All documents are within their review cycle',
+'ผู้รับผิดชอบ':'Owner','ครบทบทวน':'Review due','ทบทวนแล้ว':'Reviewed','สาขา':'Branch','วันที่มีผลบังคับใช้':'Effective date','รอบทบทวน':'Review cycle','ผู้อนุมัติ':'Approver','หมายเหตุ':'Notes',
+'ดาวน์โหลด PDF':'Download PDF','ไฟล์เอกสาร':'document file','ยังไม่มีไฟล์แนบ':'No file attached','ยังไม่มีไฟล์แนบ — แนบได้ที่ “แก้ไขข้อมูล”':'No file attached — attach one in “Edit details”',
+'แนบไฟล์และเริ่มใช้งาน':'Attach file and activate','ลบ':'Delete','ออกฉบับแก้ไข (Rev ใหม่)':'Issue revision (new Rev)','ทบทวนแล้ว ไม่เปลี่ยนแปลง':'Reviewed, no change','แก้ไขข้อมูล':'Edit details','ยกเลิกเอกสาร':'Make obsolete',
+'ยื่นขอแก้ไข':'Request revision','ยื่นขอยกเลิก':'Request cancellation','ประวัติการแก้ไข':'Revision history','วันที่':'Date','รายละเอียด':'Details','โดย':'By',
+'สำเนาควบคุมที่แจกจ่าย':'Controlled copies issued','สำเนาที่':'Copy no.','จุดใช้งาน / ผู้ถือ':'Location / holder','วันที่แจก':'Issued','ต้องเรียกคืน':'Must be recalled','นำออก':'Remove',
+'ยังไม่มีการแจกจ่ายสำเนา':'No copies issued','จุดใช้งาน เช่น ไลน์ผลิต 1, หน้าร้าน':'Location, e.g. Line 1, shop front','จุดใช้งาน':'Location','+ แจกสำเนา':'+ Issue copy',
+'กำลังบันทึก…':'Saving…','ไฟล์สำหรับเปิดดู (PDF หรือรูป)':'View file (PDF or image)','ไฟล์ใช้งานต้นฉบับ (Word .docx / Excel .xlsx) — ให้ผู้ใช้ดาวน์โหลดไปกรอก':'Working file (Word .docx / Excel .xlsx) — for users to download and fill in',
+'แก้ไขข้อมูลเอกสาร':'Edit document details','ลงทะเบียนเอกสารใหม่':'Register new document','ประเภทเอกสาร':'Document type','แผนกเจ้าของ':'Owning department','ชื่อ / ตำแหน่ง':'Name / position','บันทึก':'Save',
+'รหัสเอกสารนี้มีอยู่แล้ว':'This document code already exists','บันทึกการแก้ไขแล้ว':'Changes saved','ลงทะเบียนเอกสารแล้ว':'Document registered','Rev ใหม่':'New Rev','รายละเอียดการแก้ไข':'Description of change',
+'เช่น ปรับอุณหภูมิคั่วจาก 120°C เป็น 125°C ข้อ 5.3':'e.g. roasting temperature changed from 120°C to 125°C, clause 5.3','ออก Rev ใหม่':'Issue new Rev',
+'ยื่นคำขอเอกสาร (DAR)':'Document request (DAR)','ประเภทคำขอ':'Request type','— เลือกเอกสาร —':'— Select a document —','ชื่อเอกสารที่ขอออกใหม่':'Title of the new document','เหตุผล / รายละเอียด':'Reason / details','ยื่นคำขอ':'Submit request',
+'กรุณาเลือกเอกสาร':'Please select a document','กรุณาระบุชื่อเอกสาร':'Please enter a title','ยื่นคำขอแล้ว รอผู้ควบคุมเอกสารอนุมัติ':'Request submitted — awaiting Document Controller approval',
+'อนุมัติแล้ว เอกสารถูกยกเลิก':'Approved — document made obsolete','อนุมัติแล้ว — ออกฉบับแก้ไขเมื่อเอกสารพร้อม':'Approved — issue the revision when ready','อนุมัติแล้ว — ลงทะเบียนเอกสารใหม่':'Approved — register the new document',
+'ทุกประเภท':'All types','ออกจากระบบ':'Sign out','ผู้ใช้งาน':'Users','ผู้ใช้งานและสิทธิ์':'Users and access',
+'พนักงานสมัครเองจากหน้าเข้าสู่ระบบ แล้วผู้ควบคุมเอกสาร (DC) กำหนดสิทธิ์ที่นี่ · ตั้งเป็น “รออนุมัติ” เพื่อปิดการเข้าถึง':'Staff sign up from the sign-in page, then the Document Controller (DC) sets their access here. Set “Pending” to revoke access.',
+'ดูอย่างเดียว':'View only','ยื่นคำขอได้':'Can request','ชื่อ':'Name','อีเมล':'Email','สิทธิ์':'Access','สมัครเมื่อ':'Joined','(คุณ)':'(you)',
+'ดูอย่างเดียว = เปิดและดาวน์โหลดเอกสาร · ยื่นคำขอได้ = ดูและยื่นคำขอ DAR · ผู้ควบคุมเอกสาร = แก้ไขทะเบียน อนุมัติ แนบไฟล์ และจัดการผู้ใช้':'View only = open and download documents · Can request = view and submit DAR requests · Document Controller = edit the register, approve, attach files and manage users',
+'บันทึกสิทธิ์แล้ว':'Access saved','เปลี่ยนสิทธิ์ไม่สำเร็จ':'Could not change access','ต้องมีผู้ควบคุมเอกสาร (DC) อย่างน้อย 1 คน':'There must be at least one Document Controller (DC)',
+'นำเข้าข้อมูล (.zip)':'Import (.zip)','นำเข้าข้อมูล':'Import data','นำเข้า':'Import','ไฟล์นี้ไม่ใช่ไฟล์สำรองของระบบ':'This is not a backup file from this system','นำเข้าไม่สำเร็จ':'Import failed',
+'ชื่อ-นามสกุล':'Full name','รหัสผ่าน':'Password','เข้าสู่ระบบ':'Sign in','สมัครใช้งาน':'Sign up','ส่งลิงก์ตั้งรหัสผ่านใหม่':'Send reset link','บันทึกรหัสผ่านใหม่':'Save new password',
+'ยังไม่มีบัญชี? สมัครใช้งาน':'No account? Sign up','ลืมรหัสผ่าน':'Forgot password','กลับไปหน้าเข้าสู่ระบบ':'Back to sign in','ตรวจสอบอีกครั้ง':'Check again',
+'ลงชื่อเข้าใช้ด้วยอีเมลของคุณ':'Sign in with your email','สมัครแล้วรอผู้ควบคุมเอกสาร (DC) อนุมัติ จึงจะเห็นเอกสาร':'After signing up, a Document Controller (DC) must approve you before you can see documents',
+'กรอกอีเมลที่ใช้สมัคร ระบบจะส่งลิงก์ตั้งรหัสผ่านใหม่ไปให้':'Enter your sign-up email and we will send a reset link','ตั้งรหัสผ่านใหม่ (อย่างน้อย 6 ตัวอักษร)':'Set a new password (at least 6 characters)',
+'บัญชีของคุณรอผู้ควบคุมเอกสาร (DC) อนุมัติ เมื่ออนุมัติแล้วกด “ตรวจสอบอีกครั้ง”':'Your account is waiting for Document Controller (DC) approval. Press “Check again” once approved.',
+'ยังไม่ได้ตั้งค่าการเชื่อมต่อฐานข้อมูล — ใส่ค่า url และ anonKey ในไฟล์ config.js':'The database connection is not set up — fill in url and anonKey in config.js',
+'อีเมลหรือรหัสผ่านไม่ถูกต้อง':'Wrong email or password','ยังไม่ได้ยืนยันอีเมล — เปิดลิงก์ยืนยันในกล่องจดหมายก่อน':'Email not confirmed — open the confirmation link in your inbox first',
+'อีเมลนี้สมัครไว้แล้ว — เข้าสู่ระบบแทน':'This email is already registered — sign in instead','รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร':'Password must be at least 6 characters','ส่งอีเมลบ่อยเกินไป ลองใหม่ภายหลัง':'Too many emails sent — try again later',
+'กรุณากรอกชื่อ':'Please enter your name','สมัครแล้ว — เปิดลิงก์ยืนยันในอีเมล แล้วกลับมาเข้าสู่ระบบ':'Signed up — open the confirmation link in your email, then sign in',
+'ส่งลิงก์ไปที่อีเมลแล้ว — เปิดลิงก์เพื่อตั้งรหัสผ่านใหม่':'Link sent — open it to set a new password','ตั้งรหัสผ่านใหม่แล้ว':'Password updated',
+'ไม่พบข้อมูลผู้ใช้ — ให้ผู้ดูแลตรวจว่ารันไฟล์ setup.sql แล้ว':'User profile not found — ask the administrator to check that setup.sql was run','รออนุมัติ ':'Pending','ส่งออกข้อมูลทั้งหมด (.zip)':'Export everything (.zip)','กำลังบีบอัด…':'Compressing…','ส่งออกไม่สำเร็จ':'Export failed','ทุกแผนก':'All departments','มีไฟล์: ใช้งาน / ร่าง / แก้ไข':'Filed: active / draft / revising','ทุกสถานะ':'All statuses',
+'คัดลอกทะเบียนเป็น CSV แล้ว — วางใน Excel ได้เลย':'Register copied as CSV — paste into Excel','คัดลอกไม่สำเร็จในเบราว์เซอร์นี้':'Copy failed in this browser',
+'ลบข้อมูลตัวอย่าง':'Delete sample data','ลบเอกสารและคำขอที่เป็นข้อมูลสาธิตทั้งหมด เพื่อเริ่มลงทะเบียนเอกสารจริงของบริษัท':'Delete all sample documents and requests to start the real register','ลบข้อมูลตัวอย่างแล้ว':'Sample data deleted',
+'ไม่อนุมัติคำขอ':'Reject request','เหตุผลที่ไม่อนุมัติ':'Reason for rejection','ยืนยัน':'Confirm','ต้องการถอนคำขอนี้ใช่ไหม':'Withdraw this request?','แจกสำเนาฉบับปัจจุบันแทนแล้ว':'Current revision issued in its place',
+'ลบเอกสารออกจากทะเบียน':'Delete from register','ลบถาวร':'Delete permanently','ระบุจุดใช้งาน':'Enter a location','บันทึกการแจกสำเนาแล้ว':'Copy issue recorded',
+'โหมดสาธิต: เปิดหน้านี้จากลิงก์ claude.ai และลงชื่อเข้าใช้เพื่อบันทึกข้อมูลจริง ข้อมูลที่แก้ในโหมดนี้จะหายเมื่อรีเฟรช':'Demo mode: open this page from its claude.ai link and sign in to save real data. Changes here are lost on refresh.',
+'กำลังเชื่อมต่อฐานข้อมูล… หากนานผิดปกติ ลองรีเฟรชหน้า':'Connecting to the database… refresh if this takes too long','โหลดข้อมูลไม่สำเร็จ: ไม่มีสิทธิ์เข้าถึง หรือการเชื่อมต่อขัดข้อง':'Could not load data: no access or connection problem','ยังเปิดทะเบียนเอกสารไม่ได้':'The register cannot be opened yet','ต้องลงชื่อเข้าใช้เพื่อดูเอกสาร':'Sign in to view documents','— กรุณาลงชื่อเข้าใช้ claude.ai ด้วยบัญชีของบริษัท แล้วรีเฟรชหน้านี้ ถ้าลงชื่อแล้วยังไม่เห็น ให้แจ้งผู้ควบคุมเอกสาร (DC) เพื่อขอสิทธิ์เข้าถึง':'— please sign in to claude.ai with your company account and refresh. If you are signed in and still see nothing, ask the Document Controller (DC) for access.',
+'ระบบควบคุมเอกสารคุณภาพ · KK · KKCC':'Quality document control · KK · KKCC','สลับภาษา':'Switch language',
+};
+const T_TYPES={QM:'คู่มือคุณภาพ',QP:'ขั้นตอนการดำเนินงาน',WI:'คู่มือการปฏิบัติงาน',SD:'เอกสารสนับสนุน',FM:'แบบฟอร์ม / บันทึก',EX:'เอกสารภายนอก'};
+const tw=k=>EN[k]||k;
+const RULES=[
+ [/^อีก (\d+) วัน$/,(m,n)=>`in ${n} days`],
+ [/^เกินกำหนด (\d+) วัน$/,(m,n)=>`${n} days overdue`],
+ [/^ทุก (\d+) ปี$/,(m,n)=>`every ${n} yr`],
+ [/^(\d+) ฉบับ$/,(m,n)=>`${n} document${n==1?'':'s'}`],
+ [/^(\d+) รายการ$/,(m,n)=>`${n} item${n==1?'':'s'}`],
+ [/^(\d+) หน้า$/,(m,n)=>`${n} page${n==1?'':'s'}`],
+ [/^([A-Z]{2,4}) · (.+)$/,(m,c,v)=>EN[v]?`${c} · ${EN[v]}`:m],
+ [/^(.+?) · ตัวอย่าง$/,(m,v)=>`${tw(v)} · sample`],
+ [/^แสดง (\d+) จาก (\d+) ฉบับที่มีไฟล์ (ทั้งสองสาขา|สาขา (\S+))(.*)$/,(m,a,b,c,br,rest)=>`Showing ${a} of ${b} filed documents ${br?'· branch '+br:'· both branches'}${rest?' · entries marked “sample” are demo data':''}`],
+ [/^(\d+) จาก (\d+) รายการ · (.+)$/,(m,a,b,r)=>`${a} of ${b} items · ${r.startsWith('เมื่อ')?'Once a file is ready, open the item and press “Attach file and activate”':'The Document Controller attaches files when they are ready'}`],
+ [/^ดาวน์โหลดไฟล์ใช้งาน \((.+)\)$/,(m,x)=>`Download working file (${x==='ต้นฉบับ'?'original':x})`],
+ [/^เปิดดู (.+)$/,(m,x)=>`View ${x==='ไฟล์เอกสาร'?'document file':x}`],
+ [/^ไฟล์ใช้งาน: (.+)$/,(m,x)=>`Working file: ${x}`],
+ [/^แจก Rev (.+)$/,(m,x)=>`Issue Rev ${x}`],
+ [/^กำลังรวบรวม (\d+)\/(\d+)…$/,(m,a,b)=>`Collecting ${a}/${b}…`],
+ [/^ส่งออกแล้ว (\d+) เอกสาร(.*)$/,(m,a,r)=>`Exported ${a} documents`+(r?` (${r.match(/\d+/)} files could not be fetched)`:'')],
+ [/^กำลังนำเข้า (\d+)\/(\d+)…$/,(m,a,b)=>`Importing ${a}/${b}…`],
+ [/^นำเข้าแล้ว (\d+) เอกสาร(.*)$/,(m,a,r)=>`Imported ${a} documents`+(r?` (${r.match(/\d+/)} files failed)`:'')],
+ [/^พบเอกสาร (\d+) รายการ และคำขอ (\d+) รายการ ในไฟล์สำรอง \(ส่งออกเมื่อ (.*)\) .*$/,(m,a,b,d)=>`The backup has ${a} documents and ${b} requests (exported ${d}). Documents with the same code will be replaced.`],
+ [/^เกิดข้อผิดพลาด: (.+)$/,(m,x)=>`Error: ${x}`],
+ [/^ดาวน์โหลดแล้ว: (.+)$/,(m,x)=>`Downloaded: ${x}`],
+ [/^ออก Rev (.+) แล้ว$/,(m,x)=>`Rev ${x} issued`],
+ [/^(.+) ทบทวนแล้ว — รอบถัดไป (.+)$/,(m,c,d)=>`${c} reviewed — next review ${d}`],
+ [/^ออกฉบับแก้ไข · (.+)$/,(m,c)=>`Issue revision · ${c}`],
+ [/^สำเนาควบคุม Rev (.+) ที่แจกไปแล้วจะถูกทำเครื่องหมาย “ต้องเรียกคืน”$/,(m,r)=>`Controlled copies of Rev ${r} already issued will be marked “Must be recalled”`],
+ [/^(.+) จะถูกเปลี่ยนสถานะเป็น “ยกเลิก” และสำเนาที่แจกไปต้องเรียกคืนทั้งหมด$/,(m,c)=>`${c} will be made obsolete and all issued copies must be recalled`],
+ [/^ลบ (.+) และประวัติทั้งหมดถาวร .+$/,(m,c)=>`Permanently delete ${c} and its whole history. This cannot be undone (to retire a document, use “Make obsolete” to keep its history).`],
+ [/^— ชื่อเอกสารนี้มาจาก Master List \(FM-DC-02\) .+?(?: · หมายเหตุ: (.+))?$/,(m,n)=>`— this title comes from the Master List (FM-DC-02) and has no file yet. Rev and date above are as listed.${n?' · Remarks: '+n:''}`],
+ [/^ไม่มีไฟล์ในระบบ/,m=>m],
+ [/^(KK|KKCC) · (.+)$/,(m,b,v)=>`${b} · ${tw(v)}`],
+];
+function trText(s){
+  const k=s.trim();if(!k||!/[฀-๿]/.test(k))return null;
+  if(EN[k])return s.replace(k,EN[k]);
+  for(const[re,fn]of RULES){const m=k.match(re);if(m){const r=fn(...m);if(r!==k)return s.replace(k,r)}}
+  return null}
+
+let LANG='th';try{LANG=localStorage.getItem('dc.lang')==='en'?'en':'th'}catch(e){}
+const ORIG=new WeakMap(),ATTRS=['placeholder','aria-label','title'];
+function trEl(el){
+  if(el.dataset&&el.dataset.en!==undefined){if(el.dataset.th===undefined)el.dataset.th=el.textContent;if(el.textContent!==el.dataset.en)el.textContent=el.dataset.en;return true}
+  for(const a of ATTRS){const v=el.getAttribute&&el.getAttribute(a);if(v&&/[฀-๿]/.test(v)){const r=trText(v);if(r!==null){el.setAttribute('data-th-'+a,v);el.setAttribute(a,r)}}}
+  return false}
+function trNode(n){
+  if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest('script,style,.notr'))return;const o=ORIG.get(n);if(o&&n.data===o.en)return;const r=trText(n.data);if(r!==null){ORIG.set(n,{th:n.data,en:r});n.data=r}return}
+  if(n.nodeType!==1||n.matches('script,style,.notr'))return;
+  if(trEl(n))return;
+  const w=document.createTreeWalker(n,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let c;
+  while(c=w.nextNode()){if(c.nodeType===1){if(c.closest('.notr'))continue;trEl(c)}else trNode(c)}}
+function untr(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let c;
+  while(c=w.nextNode()){
+    if(c.nodeType===3){const o=ORIG.get(c);if(o&&c.data===o.en)c.data=o.th;continue}
+    if(c.dataset&&c.dataset.th!==undefined){c.textContent=c.dataset.th;delete c.dataset.th}
+    for(const a of ATTRS){const v=c.getAttribute('data-th-'+a);if(v!==null){c.setAttribute(a,v);c.removeAttribute('data-th-'+a)}}}}
+new MutationObserver(ms=>{if(LANG!=='en')return;for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)}}).observe(document.body,{subtree:true,childList:true,characterData:true});
+function setLang(l){LANG=l;try{localStorage.setItem('dc.lang',l)}catch(e){}document.documentElement.lang=l;if(l==='en')trNode(document.body);else untr(document.body);render();if(st.open)renderDrawer()}
+document.documentElement.lang=LANG;
+
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPES={QM:'คู่มือคุณภาพ',QP:'ขั้นตอนการดำเนินงาน',WI:'คู่มือการปฏิบัติงาน',SD:'เอกสารสนับสนุน',FM:'แบบฟอร์ม / บันทึก',EX:'เอกสารภายนอก'};
+const DEPTS={DC:'ควบคุมเอกสาร',MR:'ผู้บริหาร / MR',QA:'ประกันคุณภาพ',QC:'ควบคุมคุณภาพ',PD:'ผลิต',WH:'คลังสินค้า',PU:'จัดซื้อ',MN:'ซ่อมบำรุง',HR:'บุคคล',HA:'ทีม HACCP',MK:'การตลาด',SL:'ขาย / หน้าร้าน',AC:'บัญชี'};
+const BR={KK:'กาดโกโก้',KKCC:'กาดโกโก้ ช็อกโกแลต คาเฟ่'};
+const ST={pending:'รอจัดทำไฟล์',draft:'ฉบับร่าง',active:'ใช้งาน',revising:'ระหว่างแก้ไข',obsolete:'ยกเลิก'};
+const RK={new:'ขอออกเอกสารใหม่',revise:'ขอแก้ไขเอกสาร',cancel:'ขอยกเลิกเอกสาร'};
+const RS={pending:'รออนุมัติ',approved:'อนุมัติแล้ว',rejected:'ไม่อนุมัติ'};
+const opts=(o,sel,first)=>(first?`<option value="">${first}</option>`:'')+Object.entries(o).map(([k,v])=>`<option value="${k}"${k===sel?' selected':''}>${k} · ${esc(v)}</option>`).join('');
+
+const st={docs:new Map(),reqs:new Map(),branch:'ALL',q:'',type:'',dept:'',status:'',rstatus:'pending',mode:'loading',canEdit:false,me:null,open:null};
+try{st.branch=localStorage.getItem('dc.branch')||'ALL'}catch(e){}
+let sb=null,prof=null,PROFILES=new Map();const ROLE={pending:'รออนุมัติ',viewer:'ดูอย่างเดียว',contributor:'ยื่นคำขอได้',dc:'ผู้ควบคุมเอกสาร (DC)'};
+
+const pad=(n,l=2)=>String(n).padStart(l,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>iso(new Date());
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const addY=(s,n)=>{const d=pd(s);d.setFullYear(d.getFullYear()+Number(n||1));return iso(d)};
+const th=s=>s?(LANG==='en'?pd(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):pd(s).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})):'—';
+const days=s=>s?Math.round((pd(s)-pd(today()))/864e5):null;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const nm=id=>{if(!id)return'—';if(id===st.me)return'คุณ';const p=PROFILES.get(id);return p?(p.name||p.email||'ผู้ใช้'):'ผู้ใช้'};
+const fileUrl=d=>d.filePath||'';
+const inB=d=>st.branch==='ALL'||d.branch===st.branch;
+const arr=m=>[...m].map(([id,d])=>({...d,id}));
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
+function banner(t){$('#banner').innerHTML=t?`<p>${t}</p>`:''}
+
+/* ---------- storage (Supabase) ---------- */
+async function put(col,id,data){
+  try{const{error}=await sb.from(col).upsert({id,data});if(error)throw error;(col==='docs'?st.docs:st.reqs).set(id,data);render();return true}
+  catch(e){console.warn(e);toast('บันทึกไม่สำเร็จ — อาจไม่มีสิทธิ์แก้ไข');return false}}
+async function del(col,id){
+  try{const{error}=await sb.from(col).delete().eq('id',id);if(error)throw error;(col==='docs'?st.docs:st.reqs).delete(id);render();return true}
+  catch(e){console.warn(e);toast('ลบไม่สำเร็จ — อาจไม่มีสิทธิ์');return false}}
+const MIME={pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',doc:'application/msword',xls:'application/vnd.ms-excel'};
+const extOf=n=>(String(n||'').split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'')||'bin';
+async function putFile(blob,path){const{error}=await sb.storage.from('qms').upload(path,blob,{upsert:true,contentType:MIME[extOf(path)]||blob.type||'application/octet-stream'});if(error)throw error;return path}
+async function getBlob(path){const{data,error}=await sb.storage.from('qms').download(path);if(error)throw error;return data}
+async function upload(file){
+  if(!file||!file.size)return null;
+  try{return{filePath:await putFile(file,`files/${uid()}.${extOf(file.name)}`),fileName:file.name}}catch(e){console.warn(e);toast('อัปโหลดไฟล์ไม่สำเร็จ');return null}}
+async function uploadOrig(file){
+  if(!file||!file.size)return null;
+  if(!['docx','xlsx','pptx','doc','xls'].includes(extOf(file.name))){toast('ไฟล์ต้นฉบับรองรับเฉพาะ .docx และ .xlsx');return null}
+  try{return{origPath:await putFile(file,`files/${uid()}.${extOf(file.name)}`),origName:file.name}}catch(e){console.warn(e);toast('อัปโหลดไฟล์ต้นฉบับไม่สำเร็จ');return null}}
+const canUpload=()=>st.canEdit;
+function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+async function loadZipLib(){if(!window.JSZip)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='lib/jszip.min.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+const fname=s=>String(s).replace(/[\\/:*?"<>|]+/g,'-').trim();
+let pdfLib=null,vDoc=null,vScale=0;
+async function getPdfLib(){
+  if(pdfLib)return pdfLib;
+  pdfLib=await import(new URL('lib/pdf.min.js',location.href).href);
+  pdfLib.GlobalWorkerOptions.workerSrc=new URL('lib/pdf.worker.min.js',location.href).href;
+  return pdfLib}
+async function renderPdf(){
+  const vb=$('#vb');vb.innerHTML='';const W=Math.min(vb.clientWidth-16,1100);
+  for(let i=1;i<=vDoc.numPages;i++){const pg=await vDoc.getPage(i);const v0=pg.getViewport({scale:1});
+    const sc=(W/v0.width)*(vScale||1),vp=pg.getViewport({scale:sc*(window.devicePixelRatio||1)});
+    const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.style.width=(vp.width/(window.devicePixelRatio||1))+'px';vb.appendChild(c);
+    await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;if($('#vw').hidden)return}
+}
+async function openViewer(){
+  const d=st.docs.get(st.open);if(!d)return;const u=fileUrl(d);if(!u)return;
+  $('#vt').textContent=`${d.code} · Rev ${d.rev} · ${d.title}`;$('#vp').textContent='';$('#vw').hidden=false;vScale=1;
+  const vb=$('#vb');vb.innerHTML='<div class="msg">กำลังเปิดไฟล์…</div>';
+  try{
+    const blob=await getBlob(u);const ext=(d.fileName||'').split('.').pop().toLowerCase();
+    if(['png','jpg','jpeg','gif','webp'].includes(ext)||blob.type.startsWith('image/')){vb.innerHTML='';const im=document.createElement('img');im.src=URL.createObjectURL(blob);im.style.width='min(100%,1100px)';vb.appendChild(im);return}
+    const lib=await getPdfLib();vDoc=await lib.getDocument({data:new Uint8Array(await blob.arrayBuffer()),isEvalSupported:false,cMapPacked:true}).promise;
+    $('#vp').textContent=vDoc.numPages+' หน้า';await renderPdf();
+  }catch(e){vb.innerHTML='<div class="msg">เปิดไฟล์ในหน้านี้ไม่ได้ — กด “ดาวน์โหลด” เพื่อเปิดด้วยโปรแกรมในเครื่อง</div>'}
+}
+function closeViewer(){$('#vw').hidden=true;$('#vb').innerHTML='';vDoc=null}
+async function exportAll(){
+  const b=$('#exp');if(b.disabled)return;b.disabled=true;const label=b.textContent;
+  try{
+    await loadZipLib();
+    const zip=new JSZip(),docs=arr(st.docs),reqs=arr(st.reqs);let n=0,miss=0;
+    for(const d of docs){
+      n++;b.textContent=`กำลังรวบรวม ${n}/${docs.length}…`;
+      try{if(d.filePath){const k=`files/${d.id}/view.${extOf(d.filePath)}`;zip.file(k,await getBlob(d.filePath));d.fileKey=k}}catch(e){miss++}
+      try{if(d.origPath){const k=`files/${d.id}/orig.${extOf(d.origPath)}`;zip.file(k,await getBlob(d.origPath));d.origKey=k}}catch(e){miss++}
+    }
+    zip.file('data.json',JSON.stringify({format:'kadkokoa-qms-backup',version:1,exportedAt:new Date().toISOString(),docs,requests:reqs},null,1));
+    b.textContent='กำลังบีบอัด…';
+    saveBlob(await zip.generateAsync({type:'blob',compression:'DEFLATE'}),`kadkokoa-qms-backup-${today()}.zip`);
+    toast(`ส่งออกแล้ว ${docs.length} เอกสาร`+(miss?` (ไฟล์ดึงไม่ได้ ${miss} ไฟล์)`:''));
+  }catch(e){console.warn(e);toast('ส่งออกไม่สำเร็จ')}
+  finally{b.disabled=false;b.textContent=label}
+}
+async function importZip(file){
+  let z,j;
+  try{await loadZipLib();z=await JSZip.loadAsync(file);j=JSON.parse(await z.file('data.json').async('string'));if(j.format!=='kadkokoa-qms-backup')throw 0}
+  catch(e){toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของระบบ');return}
+  const docs=j.docs||[],reqs=j.requests||[];
+  form('นำเข้าข้อมูล',`<p class="w" style="margin:0">พบเอกสาร ${docs.length} รายการ และคำขอ ${reqs.length} รายการ ในไฟล์สำรอง (ส่งออกเมื่อ ${esc(String(j.exportedAt||'').slice(0,10))}) · เอกสารรหัสเดียวกันในระบบจะถูกแทนที่ด้วยข้อมูลจากไฟล์</p>`,'นำเข้า',async()=>{
+    const b=$('#imp');b.disabled=true;let n=0,bad=0;const rows=[];
+    for(const d0 of docs){
+      n++;b.textContent=`กำลังนำเข้า ${n}/${docs.length}…`;
+      const d={...d0},id=String(d.id);delete d.id;
+      for(const[k,pf]of[['fileKey','filePath'],['origKey','origPath']]){
+        if(d[k]&&z.file(d[k])){try{const blob=await z.file(d[k]).async('blob');d[pf]=await putFile(blob,`files/${id.replace(/[^A-Za-z0-9_-]/g,'_')}/${pf==='filePath'?'view':'orig'}.${extOf(d[k])}`)}catch(e){bad++}}
+        delete d[k]}
+      for(const k of['fileId','origId','fileUrl','origUrl'])delete d[k];
+      rows.push({id,data:d});
+    }
+    try{
+      for(let i=0;i<rows.length;i+=50){const{error}=await sb.from('docs').upsert(rows.slice(i,i+50));if(error)throw error}
+      const rr=reqs.map(r0=>{const r={...r0},id=String(r.id);delete r.id;return{id,data:r}});
+      for(let i=0;i<rr.length;i+=50){const{error}=await sb.from('requests').upsert(rr.slice(i,i+50));if(error)throw error}
+      await loadAll();render();toast(`นำเข้าแล้ว ${rows.length} เอกสาร`+(bad?` (ไฟล์อัปโหลดไม่สำเร็จ ${bad} ไฟล์)`:''));
+    }catch(e){console.warn(e);toast('นำเข้าไม่สำเร็จ')}
+    finally{b.disabled=false;b.textContent='นำเข้าข้อมูล (.zip)'}
+    return true});
+}
+async function download(kind){
+  const d=st.docs.get(st.open);if(!d)return;
+  const btn=document.querySelector(`[data-dl="${kind}"]`);if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent='กำลังเตรียมไฟล์…'}
+  try{
+    let blob,name;
+    if(kind==='pdf'){const u=fileUrl(d);if(!u)return;blob=await getBlob(u);const ext=(d.fileName||'').split('.').pop().toLowerCase();name=fname(`${d.code} Rev.${d.rev} ${d.title}`).slice(0,150)+'.'+(['pdf','png','jpg','jpeg','docx','xlsx'].includes(ext)?ext:'pdf')}
+    else{if(!d.origPath)return;blob=await getBlob(d.origPath);name=fname(d.origName||`${d.code}.${extOf(d.origPath)}`)}
+    saveBlob(blob,name);toast('ดาวน์โหลดแล้ว: '+name);
+  }catch(e){const c=e&&e.code;toast(c==='declined'?'ยกเลิกการดาวน์โหลด':c==='rate_limited'?'มีหน้าต่างดาวน์โหลดเปิดอยู่ ลองอีกครั้ง':c==='host_unavailable'?'แอปนี้บันทึกไฟล์ไม่ได้ เปิดหน้าเว็บในเบราว์เซอร์หรือคอมพิวเตอร์':'ดาวน์โหลดไม่สำเร็จ')}
+  finally{if(btn){btn.disabled=false;btn.textContent=btn.dataset.t}}
+}
+
+function genCode(b,t,dp,skip){const p=`${b==='KK'?'':b+'-'}${t}-${dp}-`;let n=0;for(const[id,d]of st.docs)if(id!==skip&&d.code?.startsWith(p)&&/^\d+$/.test(d.code.slice(p.length)))n=Math.max(n,parseInt(d.code.slice(p.length),10)||0);return p+pad(n+1,2)}
+const nextRev=r=>/^\d+$/.test(r||'')?pad(Number(r)+1):(r||'00')+'.1';
+
+/* ---------- render ---------- */
+const view=()=>{const h=location.hash.slice(1);return['register','pending','requests','review','users'].includes(h)&&(h!=='users'||st.canEdit)?h:'register'};
+function render(){
+  for(const b of document.querySelectorAll('#seg button'))b.setAttribute('aria-pressed',b.dataset.b===st.branch);
+  for(const a of document.querySelectorAll('.tabs a')){if(a.hash==='#'+view())a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  $('#who').innerHTML=!prof?'':`<b>${esc(prof.name||prof.email||'')}</b><span>${esc(ROLE[prof.role]||'')}</span>`;$('#logout').hidden=!prof;
+  $('#tabUsers').hidden=!st.canEdit;const pu=[...PROFILES.values()].filter(p=>p.role==='pending').length;const uc=$('#ucnt');uc.hidden=!(st.canEdit&&pu);uc.textContent=pu;
+  $('#addReq').hidden=!st.canReq;$('#imp').hidden=!st.canEdit;
+  const pend=arr(st.reqs).filter(r=>r.status==='pending'&&inB(r)).length;const pc=$('#pcnt');pc.hidden=!pend;pc.textContent=pend;
+  const pf=arr(st.docs).filter(d=>d.status==='pending'&&inB(d)).length;const pq=$('#pdcnt');pq.hidden=!pf;pq.textContent=pf;
+  $('#addDoc').hidden=!st.canEdit;$('#exp').hidden=!st.canEdit;
+  const v=view();for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='v-'+v;
+  if(v==='register')renderReg();else if(v==='pending')renderPend();else if(v==='requests')renderReq();else if(v==='users')renderUsers();else renderRev();
+  if(st.open)renderDrawer();
+}
+function dueCell(d){
+  if(d.status==='obsolete'||d.status==='pending'||!d.reviewDue)return'—';const n=days(d.reviewDue);
+  const c=n<0?'d-bad':n<=30?'d-warn':'';
+  return`<span class="nowrap ${c}">${th(d.reviewDue)}</span>${n<0?`<span class="sub d-bad">เกินกำหนด ${-n} วัน</span>`:n<=30?`<span class="sub d-warn">อีก ${n} วัน</span>`:''}`}
+const pill=(s,map)=>`<span class="pill s-${esc(s)}">${esc(map[s]||s)}</span>`;
+const brTag=b=>`<span class="br br-${esc(b)}">${esc(b)}</span>`;
+
+function renderReg(){
+  const all=arr(st.docs).filter(inB),act=all.filter(d=>d.status==='active');
+  const due=act.filter(d=>{const n=days(d.reviewDue);return n!=null&&n>=0&&n<=30}).length,over=act.filter(d=>days(d.reviewDue)<0).length;
+  const pend=arr(st.reqs).filter(r=>r.status==='pending'&&inB(r)).length;
+  $('#stats').innerHTML=[['ok',act.length,'เอกสารที่ใช้งาน','active'],['',all.filter(d=>d.status==='draft'||d.status==='revising').length,'ร่าง / ระหว่างแก้ไข','revising'],['warn',pend,'คำขอรออนุมัติ','#requests'],['warn',due,'ครบทบทวนใน 30 วัน','#review'],['bad',over,'เกินกำหนดทบทวน','#review'],['pend',all.filter(d=>d.status==='pending').length,'รอจัดทำไฟล์','#pending']]
+    .map(([c,n,l,go])=>`<button class="stat ${n?c:''}" data-go="${go}"><b>${n}</b><span>${l}</span></button>`).join('');
+  const q=st.q.trim().toLowerCase();
+  const list=all.filter(d=>(st.status==='all'||(st.status?d.status===st.status:d.status!=='obsolete'&&d.status!=='pending'))&&(!st.type||d.type===st.type)&&(!st.dept||d.dept===st.dept)&&(!q||`${d.code} ${d.title} ${d.owner||''}`.toLowerCase().includes(q))).sort((a,b)=>a.code.localeCompare(b.code));
+  st.list=list;
+  if(st.mode==='loading'){$('#regBody').innerHTML='<div class="empty">กำลังโหลดทะเบียนเอกสาร…</div>';return}
+  if(st.noaccess){$('#regBody').innerHTML='<div class="empty"><h3>ต้องลงชื่อเข้าใช้เพื่อดูเอกสาร</h3></div>';return}
+  if(!all.length){$('#regBody').innerHTML=`<div class="empty"><h3>ยังไม่มีเอกสารในทะเบียน</h3>${st.canEdit?'กด “+ เพิ่มเอกสาร” เพื่อลงทะเบียนเอกสารฉบับแรก':'ผู้ควบคุมเอกสารยังไม่ได้ลงทะเบียนเอกสาร คุณยื่นคำขอออกเอกสารใหม่ได้ที่แท็บคำขอ'}</div>`;return}
+  if(!list.length){$('#regBody').innerHTML='<div class="empty"><h3>ไม่พบเอกสารตามเงื่อนไข</h3>ลองล้างคำค้นหรือตัวกรอง</div>';return}
+  $('#regBody').innerHTML=`<table class="list stack"><thead><tr><th>รหัสเอกสาร</th><th>ชื่อเอกสาร</th><th>แผนก</th><th class="num">Rev</th><th>วันที่มีผล</th><th>ทบทวนถัดไป</th><th>สถานะ</th></tr></thead><tbody>${
+    list.map(d=>`<tr data-id="${esc(d.id)}" tabindex="0"><td class="code">${brTag(d.branch)}${esc(d.code)}</td><td><span class="tt">${esc(d.title)}</span>${d.fileName?' 📎':''}<span class="sub">${esc(TYPES[d.type]||d.type)}${d.sample?' · ตัวอย่าง':''}</span></td><td class="nowrap">${esc(DEPTS[d.dept]||d.dept)}</td><td class="num">${esc(d.rev)}</td><td class="nowrap">${th(d.effective)}</td><td>${dueCell(d)}</td><td>${pill(d.status,ST)}</td></tr>`).join('')}</tbody></table>
+  <p class="note">แสดง ${list.length} จาก ${all.filter(d=>d.status!=='pending').length} ฉบับที่มีไฟล์${st.branch==='ALL'?' ทั้งสองสาขา':' สาขา '+esc(st.branch)}${all.some(d=>d.sample)?' · รายการที่มีคำว่า “ตัวอย่าง” เป็นข้อมูลสาธิต':''}</p>${st.canEdit&&(arr(st.docs).some(d=>d.sample)||arr(st.reqs).some(r=>r.sample))?'<button class="btn sm" data-a2="clear">ลบข้อมูลตัวอย่างทั้งหมด</button>':''}`;
+}
+
+function renderPend(){
+  if(st.mode==='loading'){$('#pendBody').innerHTML='<div class="empty">กำลังโหลด…</div>';return}
+  const q=($('#pq').value||'').trim().toLowerCase();
+  const all=arr(st.docs).filter(d=>inB(d)&&d.status==='pending');
+  const list=all.filter(d=>!q||`${d.code} ${d.title}`.toLowerCase().includes(q));
+  if(!all.length){$('#pendBody').innerHTML='<div class="empty"><h3>ไม่มีเอกสารที่รอจัดทำไฟล์</h3>ทุกรายการใน Master List มีไฟล์ในระบบแล้ว</div>';return}
+  const order=Object.keys(TYPES);
+  $('#pendBody').innerHTML=order.map(t=>{const l=list.filter(d=>d.type===t).sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));if(!l.length)return'';
+    return`<h3 class="grp">${esc(t)} · ${esc(TYPES[t])}<small>${l.length} รายการ</small></h3><table class="list stack pend"><thead><tr><th>รหัสเอกสาร</th><th>ชื่อเอกสาร</th><th>แผนก</th><th>Rev / วันที่ตาม Master</th><th>หมายเหตุใน Master</th></tr></thead><tbody>${
+    l.map(d=>`<tr data-id="${esc(d.id)}" tabindex="0"><td class="code">${esc(d.code)}</td><td class="tt">${esc(d.title)}</td><td class="nowrap">${esc(DEPTS[d.dept]||d.dept)}</td><td class="nowrap">${esc(d.rev||'—')} · ${th(d.effective)}</td><td>${esc(d.masterNote||'')}</td></tr>`).join('')}</tbody></table>`}).join('')+
+    `<p class="note">${list.length} จาก ${all.length} รายการ · ${st.canEdit?'เมื่อได้ไฟล์แล้ว เปิดรายการแล้วกด “แนบไฟล์และเริ่มใช้งาน”':'ผู้ควบคุมเอกสารจะแนบไฟล์เมื่อจัดทำเสร็จ'}</p>`;
+}
+function renderReq(){
+  if(st.mode==='loading'){$('#reqBody').innerHTML='<div class="empty">กำลังโหลด…</div>';return}
+  const list=arr(st.reqs).filter(r=>inB(r)&&(!st.rstatus||r.status===st.rstatus)).sort((a,b)=>b.at-a.at);
+  if(!list.length){$('#reqBody').innerHTML=`<div class="empty"><h3>${st.rstatus==='pending'?'ไม่มีคำขอรออนุมัติ':'ยังไม่มีคำขอ'}</h3>กด “+ ยื่นคำขอ” เพื่อขอออก แก้ไข หรือยกเลิกเอกสาร</div>`;return}
+  $('#reqBody').innerHTML=`<table class="list stack"><thead><tr><th>วันที่ยื่น</th><th>คำขอ</th><th>เอกสาร</th><th>เหตุผล</th><th>ผู้ขอ</th><th>สถานะ</th><th></th></tr></thead><tbody>${
+    list.map(r=>{const d=st.docs.get(r.docId);return`<tr data-rid="${esc(r.id)}"><td class="nowrap">${th(iso(new Date(r.at)))}</td><td>${esc(RK[r.kind])}</td><td>${brTag(r.branch)}<span class="code">${esc(d?.code||r.docCode||'ใหม่')}</span><span class="sub">${esc(d?.title||r.title||'')}</span></td><td>${esc(r.reason)}${r.note?`<span class="sub">DC: ${esc(r.note)}</span>`:''}</td><td class="nowrap">${esc(r.byName||nm(r.by))}</td><td>${pill(r.status,RS)}${r.decidedAt?`<span class="sub">${th(iso(new Date(r.decidedAt)))}</span>`:''}</td><td class="nowrap">${
+      r.status==='pending'?(st.canEdit?`<button class="btn sm pri" data-ap="${esc(r.id)}">อนุมัติ</button> <button class="btn sm" data-rj="${esc(r.id)}">ไม่อนุมัติ</button>`:r.by===st.me?`<button class="btn sm" data-wd="${esc(r.id)}">ถอนคำขอ</button>`:''):''}</td></tr>`}).join('')}</tbody></table>`;
+}
+
+function renderRev(){
+  const act=arr(st.docs).filter(d=>inB(d)&&d.status==='active'&&d.reviewDue).map(d=>({...d,n:days(d.reviewDue)})).sort((a,b)=>a.n-b.n);
+  const g=[['เกินกำหนดทบทวน',act.filter(d=>d.n<0)],['ภายใน 30 วัน',act.filter(d=>d.n>=0&&d.n<=30)],['31 – 90 วัน',act.filter(d=>d.n>30&&d.n<=90)]];
+  if(!g.some(x=>x[1].length)){$('#revBody').innerHTML='<div class="empty" style="margin-top:20px"><h3>ไม่มีเอกสารครบทบทวนใน 90 วัน</h3>ทุกฉบับยังอยู่ในรอบทบทวน</div>';return}
+  $('#revBody').innerHTML=g.filter(x=>x[1].length).map(([t,l])=>`<h3 class="grp">${t}<small>${l.length} ฉบับ</small></h3><table class="list stack"><thead><tr><th>รหัสเอกสาร</th><th>ชื่อเอกสาร</th><th>ผู้รับผิดชอบ</th><th class="num">Rev</th><th>ครบทบทวน</th><th></th></tr></thead><tbody>${
+    l.map(d=>`<tr data-id="${esc(d.id)}"><td class="code">${brTag(d.branch)}${esc(d.code)}</td><td class="tt">${esc(d.title)}</td><td>${esc(d.owner||'—')}</td><td class="num">${esc(d.rev)}</td><td>${dueCell(d)}</td><td class="nowrap">${st.canEdit?`<button class="btn sm" data-rv="${esc(d.id)}">ทบทวนแล้ว</button>`:''}</td></tr>`).join('')}</tbody></table>`).join('');
+}
+
+function renderUsers(){
+  const list=[...PROFILES.values()].sort((a,b)=>(a.role==='pending'?0:1)-(b.role==='pending'?0:1)||String(a.created_at).localeCompare(String(b.created_at)));
+  if(!list.length){$('#usrBody').innerHTML='<div class="empty">—</div>';return}
+  $('#usrBody').innerHTML=`<table class="list stack"><thead><tr><th>ชื่อ</th><th>อีเมล</th><th>สิทธิ์</th><th>สมัครเมื่อ</th></tr></thead><tbody>${list.map(p=>`<tr><td class="tt">${esc(p.name||'—')}${p.id===st.me?' <span class="sub">(คุณ)</span>':''}</td><td>${esc(p.email||'')}</td><td><select data-role="${esc(p.id)}" aria-label="สิทธิ์" class="rsel${p.role==='pending'?' rp':''}">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}"${k===p.role?' selected':''}>${v}</option>`).join('')}</select></td><td class="nowrap">${th(String(p.created_at||'').slice(0,10))}</td></tr>`).join('')}</tbody></table>
+  <p class="note">ดูอย่างเดียว = เปิดและดาวน์โหลดเอกสาร · ยื่นคำขอได้ = ดูและยื่นคำขอ DAR · ผู้ควบคุมเอกสาร = แก้ไขทะเบียน อนุมัติ แนบไฟล์ และจัดการผู้ใช้</p>`;
+}
+function renderDrawer(){
+  const d=st.docs.get(st.open);if(!d){closeDrawer();return}
+  const u=fileUrl(d),E=st.canEdit,ob=d.status==='obsolete';
+  const hist=[...(d.history||[])].reverse(),cps=d.copies||[];
+  $('#drawer').innerHTML=`<div class="dh"><div>${brTag(d.branch)}<span class="code">${esc(d.code)}</span> · Rev ${esc(d.rev)} ${pill(d.status,ST)}<h2>${esc(d.title)}</h2></div><button class="x" id="dx" aria-label="ปิด">×</button></div>
+  <dl class="meta"><div><dt>สาขา</dt><dd>${esc(d.branch)} · ${esc(BR[d.branch]||'')}</dd></div><div><dt>ประเภท</dt><dd>${esc(TYPES[d.type]||d.type)}</dd></div><div><dt>แผนก</dt><dd>${esc(DEPTS[d.dept]||d.dept)}</dd></div><div><dt>วันที่มีผลบังคับใช้</dt><dd>${th(d.effective)}</dd></div><div><dt>ทบทวนถัดไป</dt><dd>${dueCell(d)}</dd></div><div><dt>รอบทบทวน</dt><dd>ทุก ${esc(d.period||1)} ปี</dd></div><div><dt>ผู้รับผิดชอบ</dt><dd>${esc(d.owner||'—')}</dd></div><div><dt>ผู้อนุมัติ</dt><dd>${esc(d.approver||'—')}</dd></div>${d.note?`<div style="grid-column:1/-1"><dt>หมายเหตุ</dt><dd>${esc(d.note)}</dd></div>`:''}</dl>
+  ${d.status==='pending'?`<div class="pendbar"><b>รอจัดทำไฟล์</b> — ชื่อเอกสารนี้มาจาก Master List (FM-DC-02) ยังไม่มีไฟล์ในระบบ ข้อมูล Rev และวันที่ด้านบนเป็นค่าตามบัญชี${d.masterNote?' · หมายเหตุ: '+esc(d.masterNote):''}</div>`:''}
+  <div class="file">${u||d.origPath?`<div class="fl">${u?`<button class="lnk" data-view="1">เปิดดู ${esc(d.fileName||'ไฟล์เอกสาร')}</button>`:''}<div class="fb">${u?`<button class="btn sm" data-dl="pdf">ดาวน์โหลด PDF</button>`:''}${d.origPath?`<button class="btn sm pri" data-dl="orig">ดาวน์โหลดไฟล์ใช้งาน (${esc((d.origName||'').split('.').pop().toUpperCase()||'ต้นฉบับ')})</button>`:''}</div>${d.origName?`<span class="sub">ไฟล์ใช้งาน: ${esc(d.origName)}</span>`:''}</div>`:`<span class="sub">ยังไม่มีไฟล์แนบ${E&&canUpload()?' — แนบได้ที่ “แก้ไขข้อมูล”':''}</span>`}</div>
+  <div class="acts">${E&&d.status==='pending'?`<button class="btn pri" data-a="edit">แนบไฟล์และเริ่มใช้งาน</button><button class="btn" data-a="delete">ลบ</button>`:E?`${ob?'':`<button class="btn pri" data-a="revise">ออกฉบับแก้ไข (Rev ใหม่)</button><button class="btn" data-a="reviewed">ทบทวนแล้ว ไม่เปลี่ยนแปลง</button>`}<button class="btn" data-a="edit">แก้ไขข้อมูล</button>${ob?'':'<button class="btn" data-a="obsolete">ยกเลิกเอกสาร</button>'}<button class="btn" data-a="delete">ลบ</button>`:ob||!st.canReq?'':`<button class="btn pri" data-a="reqrev">ยื่นขอแก้ไข</button><button class="btn" data-a="reqcan">ยื่นขอยกเลิก</button>`}</div>
+  <h3>ประวัติการแก้ไข</h3>
+  <table class="mini stack"><thead><tr><th>Rev</th><th>วันที่</th><th>รายละเอียด</th><th>โดย</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${esc(h.rev)}</td><td class="nowrap">${th(h.date)}</td><td>${esc(h.change)}</td><td>${esc(h.byName||nm(h.by))}</td></tr>`).join('')||'<tr><td colspan="4">—</td></tr>'}</tbody></table>
+  <h3>สำเนาควบคุมที่แจกจ่าย</h3>
+  ${cps.length?`<table class="mini stack"><thead><tr><th>สำเนาที่</th><th>จุดใช้งาน / ผู้ถือ</th><th>Rev</th><th>วันที่แจก</th><th>สถานะ</th>${E?'<th></th>':''}</tr></thead><tbody>${cps.map((c,i)=>`<tr><td>${esc(c.no)}</td><td>${esc(c.place)}</td><td>${esc(c.rev)}</td><td class="nowrap">${th(c.date)}</td><td>${c.rev===d.rev&&!ob?'<span class="stamp">CONTROLLED COPY</span>':'<span class="d-bad">ต้องเรียกคืน</span>'}</td>${E?`<td>${c.rev===d.rev&&!ob?'':`<button class="btn sm" data-cu="${i}">แจก Rev ${esc(d.rev)}</button> `}<button class="btn sm" data-cr="${i}">นำออก</button></td>`:''}</tr>`).join('')}</tbody></table>`:'<p class="sub">ยังไม่มีการแจกจ่ายสำเนา</p>'}
+  ${E&&!ob&&d.status!=='pending'?`<div class="inl"><input id="cpPlace" placeholder="จุดใช้งาน เช่น ไลน์ผลิต 1, หน้าร้าน" aria-label="จุดใช้งาน"><button class="btn sm pri" data-a="copy">+ แจกสำเนา</button></div>`:''}`;
+  $('#drawer').classList.add('on');$('#scrim').classList.add('on');
+}
+function openDrawer(id){st.open=id;renderDrawer();setTimeout(()=>$('#dx')?.focus(),50)}
+function closeDrawer(){st.open=null;$('#drawer').classList.remove('on');$('#scrim').classList.remove('on')}
+
+/* ---------- dialogs ---------- */
+function form(title,body,submit,onSubmit,setup){
+  const f=$('#frm');f.innerHTML=`<h2>${title}</h2><div class="fg">${body}</div><div class="fa"><button class="btn" type="button" value="x" id="fc" data-en="Cancel">ยกเลิก</button><button class="btn pri" type="submit">${submit}</button></div>`;
+  $('#fc').onclick=()=>$('#dlg').close();
+  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('[type=submit]');b.disabled=true;b.textContent='กำลังบันทึก…';
+    const ok=await onSubmit(Object.fromEntries(new FormData(f)),f);if(ok!==false)$('#dlg').close();else{b.disabled=false;b.textContent=submit}};
+  setup?.(f);$('#dlg').showModal();
+}
+const confirmBox=(t,msg,yes,fn)=>form(t,`<p class="w" style="margin:0">${msg}</p>`,yes,fn);
+const fileField=()=>canUpload()?`<label class="w">ไฟล์สำหรับเปิดดู (PDF หรือรูป)<input type="file" name="file" accept=".pdf,image/*"></label><label class="w">ไฟล์ใช้งานต้นฉบับ (Word .docx / Excel .xlsx) — ให้ผู้ใช้ดาวน์โหลดไปกรอก<input type="file" name="orig" accept=".docx,.xlsx"></label>`:'';
+
+function docForm(id,pre={}){
+  const d=id?st.docs.get(id):{branch:st.branch==='ALL'?'KK':st.branch,type:'SP',dept:'QA',rev:'00',status:'active',effective:today(),period:1,...pre};
+  form(id?'แก้ไขข้อมูลเอกสาร':'ลงทะเบียนเอกสารใหม่',`
+  <label>สาขา<select name="branch">${opts(BR,d.branch)}</select></label>
+  <label>ประเภทเอกสาร<select name="type">${opts(TYPES,d.type)}</select></label>
+  <label>แผนกเจ้าของ<select name="dept">${opts(DEPTS,d.dept)}</select></label>
+  <label>รหัสเอกสาร<input name="code" required value="${esc(d.code||genCode(d.branch,d.type,d.dept))}" data-auto="${id?0:1}"></label>
+  <label class="w">ชื่อเอกสาร<input name="title" required value="${esc(d.title||'')}"></label>
+  <label>Rev<input name="rev" required value="${esc(d.rev)}"></label>
+  <label>สถานะ<select name="status">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===(d.status==='pending'?'active':d.status)?' selected':''}>${v}</option>`).join('')}</select></label>
+  <label>วันที่มีผลบังคับใช้<input type="date" name="effective" required value="${esc(d.effective||'')}"></label>
+  <label>รอบทบทวน<select name="period">${[1,2,3].map(n=>`<option value="${n}"${n==d.period?' selected':''}>ทุก ${n} ปี</option>`).join('')}</select></label>
+  <label>ผู้รับผิดชอบ<input name="owner" value="${esc(d.owner||'')}" placeholder="ชื่อ / ตำแหน่ง"></label>
+  <label>ผู้อนุมัติ<input name="approver" value="${esc(d.approver||'')}" placeholder="ชื่อ / ตำแหน่ง"></label>
+  ${fileField()}
+  <label class="w">หมายเหตุ<textarea name="note">${esc(d.note||'')}</textarea></label>`,'บันทึก',async(v,f)=>{
+    v.code=v.code.trim();if([...st.docs].some(([k,x])=>k!==id&&x.code===v.code)){toast('รหัสเอกสารนี้มีอยู่แล้ว');return false}
+    const fu=await upload(f.file?.files?.[0]);const fo=await uploadOrig(f.orig?.files?.[0]);delete v.file;delete v.orig;
+    const reviewDue=(!id||!d.reviewDue||v.effective!==d.effective||v.period!=d.period)?addY(v.effective,v.period):d.reviewDue;
+    const base=id?{...d}:{history:[{rev:v.rev,date:v.effective,by:st.me,change:'ออกเอกสารครั้งแรก'}],copies:[],createdAt:Date.now()};
+    if(id&&d.status==='pending'&&v.status!=='pending')base.history=[...(d.history||[]),{rev:v.rev,date:today(),by:st.me,change:fu?'แนบไฟล์และเริ่มใช้งาน (จากรายการรอจัดทำไฟล์)':'เปลี่ยนสถานะจากรอจัดทำไฟล์'}];
+    const nid=id||uid();const ok=await put('docs',nid,{...base,...v,...(fu||{}),...(fo||{}),period:Number(v.period),reviewDue,updatedAt:Date.now(),updatedBy:st.me});
+    if(ok){toast(id?'บันทึกการแก้ไขแล้ว':'ลงทะเบียนเอกสารแล้ว');if(!id)openDrawer(nid)}return ok},
+  f=>{const c=f.code;c.oninput=()=>c.dataset.auto=0;for(const n of['branch','type','dept'])f[n].onchange=()=>{if(c.dataset.auto==='1')c.value=genCode(f.branch.value,f.type.value,f.dept.value,id)}});
+}
+function reviseForm(id){
+  const d=st.docs.get(id);
+  form(`ออกฉบับแก้ไข · ${esc(d.code)}`,`
+  <label>Rev ใหม่<input name="rev" required value="${esc(nextRev(d.rev))}"></label>
+  <label>วันที่มีผลบังคับใช้<input type="date" name="effective" required value="${today()}"></label>
+  <label class="w">รายละเอียดการแก้ไข<textarea name="change" required placeholder="เช่น ปรับอุณหภูมิคั่วจาก 120°C เป็น 125°C ข้อ 5.3"></textarea></label>
+  ${fileField()}<p class="w sub" style="margin:0">สำเนาควบคุม Rev ${esc(d.rev)} ที่แจกไปแล้วจะถูกทำเครื่องหมาย “ต้องเรียกคืน”</p>`,'ออก Rev ใหม่',async(v,f)=>{
+    const fu=await upload(f.file?.files?.[0]);const fo=await uploadOrig(f.orig?.files?.[0]);
+    const ok=await put('docs',id,{...d,...(fu||{}),...(fo||{}),rev:v.rev,effective:v.effective,status:'active',reviewDue:addY(v.effective,d.period),history:[...(d.history||[]),{rev:v.rev,date:v.effective,by:st.me,change:v.change}],updatedAt:Date.now(),updatedBy:st.me});
+    if(ok)toast(`ออก Rev ${v.rev} แล้ว`);return ok});
+}
+function reqForm(kind='revise',docId=''){
+  const docs=arr(st.docs).filter(d=>inB(d)&&d.status!=='obsolete').sort((a,b)=>a.code.localeCompare(b.code));
+  form('ยื่นคำขอเอกสาร (DAR)',`
+  <label>ประเภทคำขอ<select name="kind">${Object.entries(RK).map(([k,v])=>`<option value="${k}"${k===kind?' selected':''}>${v}</option>`).join('')}</select></label>
+  <label>สาขา<select name="branch">${opts(BR,docId?st.docs.get(docId).branch:st.branch==='ALL'?'KK':st.branch)}</select></label>
+  <label class="w" data-k="old">เอกสาร<select name="docId"><option value="">— เลือกเอกสาร —</option>${docs.map(d=>`<option value="${esc(d.id)}"${d.id===docId?' selected':''}>${esc(d.code)} · ${esc(d.title)}</option>`).join('')}</select></label>
+  <label class="w" data-k="new">ชื่อเอกสารที่ขอออกใหม่<input name="title"></label>
+  <label data-k="new">ประเภทเอกสาร<select name="type">${opts(TYPES,'FM')}</select></label>
+  <label data-k="new">แผนก<select name="dept">${opts(DEPTS,'QA')}</select></label>
+  <label class="w">เหตุผล / รายละเอียด<textarea name="reason" required></textarea></label>`,'ยื่นคำขอ',async v=>{
+    if(v.kind!=='new'&&!v.docId){toast('กรุณาเลือกเอกสาร');return false}
+    if(v.kind==='new'&&!v.title.trim()){toast('กรุณาระบุชื่อเอกสาร');return false}
+    const d=st.docs.get(v.docId);if(d)v.branch=d.branch;
+    const r={kind:v.kind,branch:v.branch,reason:v.reason,by:st.me,at:Date.now(),status:'pending',...(v.kind==='new'?{title:v.title,type:v.type,dept:v.dept}:{docId:v.docId,docCode:d.code,title:d.title})};
+    const ok=await put('requests',uid(),r);if(ok)toast('ยื่นคำขอแล้ว รอผู้ควบคุมเอกสารอนุมัติ');return ok},
+  f=>{const sync=()=>{const n=f.kind.value==='new';for(const l of f.querySelectorAll('[data-k]'))l.hidden=(l.dataset.k==='new')!==n};f.kind.onchange=sync;sync()});
+}
+async function approve(id){
+  const r=st.reqs.get(id),me={status:'approved',decidedBy:st.me,decidedAt:Date.now()};
+  if(!await put('requests',id,{...r,...me}))return;
+  const d=st.docs.get(r.docId);
+  if(r.kind==='cancel'&&d){await put('docs',r.docId,{...d,status:'obsolete',history:[...(d.history||[]),{rev:d.rev,date:today(),by:st.me,change:'ยกเลิกการใช้งาน: '+r.reason}],updatedAt:Date.now()});toast('อนุมัติแล้ว เอกสารถูกยกเลิก')}
+  else if(r.kind==='revise'&&d){await put('docs',r.docId,{...d,status:'revising',updatedAt:Date.now()});toast('อนุมัติแล้ว — ออกฉบับแก้ไขเมื่อเอกสารพร้อม');reviseForm(r.docId)}
+  else if(r.kind==='new'){toast('อนุมัติแล้ว — ลงทะเบียนเอกสารใหม่');docForm(null,{branch:r.branch,type:r.type,dept:r.dept,title:r.title,note:'ตามคำขอ: '+r.reason})}
+}
+
+/* ---------- events ---------- */
+$('#lang').onclick=()=>setLang(LANG==='en'?'th':'en');
+$('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.branch=b.dataset.b;try{localStorage.setItem('dc.branch',st.branch)}catch(x){}render()};
+$('#fType').innerHTML=opts(TYPES,'','ทุกประเภท');$('#fDept').innerHTML=opts(DEPTS,'','ทุกแผนก');
+$('#fStatus').innerHTML=`<option value="">มีไฟล์: ใช้งาน / ร่าง / แก้ไข</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}<option value="all">ทุกสถานะ</option>`;
+$('#q').oninput=e=>{st.q=e.target.value;renderReg()};$('#pq').oninput=()=>renderPend();
+$('#fType').onchange=e=>{st.type=e.target.value;renderReg()};$('#fDept').onchange=e=>{st.dept=e.target.value;renderReg()};
+$('#fStatus').onchange=e=>{st.status=e.target.value;renderReg()};$('#fReq').onchange=e=>{st.rstatus=e.target.value;renderReq()};
+$('#addDoc').onclick=()=>docForm();$('#addReq').onclick=()=>reqForm(st.docs.size?'revise':'new');
+$('#exp').onclick=()=>exportAll();
+$('#imp').onclick=()=>$('#impf').click();$('#impf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importZip(f)};
+document.addEventListener('change',async e=>{const s=e.target.closest('[data-role]');if(!s)return;
+  const{error}=await sb.from('profiles').update({role:s.value}).eq('id',s.dataset.role);
+  if(error){toast(/อย่างน้อย|at least one DC/i.test(error.message)?'ต้องมีผู้ควบคุมเอกสาร (DC) อย่างน้อย 1 คน':'เปลี่ยนสิทธิ์ไม่สำเร็จ')}else toast('บันทึกสิทธิ์แล้ว');
+  await loadProfiles();render()});
+$('#csv').onclick=async()=>{
+  const h=['รหัส','ชื่อเอกสาร','สาขา','ประเภท','แผนก','Rev','วันที่มีผล','ทบทวนถัดไป','สถานะ','ผู้รับผิดชอบ','ผู้อนุมัติ'].map(x=>LANG==='en'?(EN[x]||(x==='รหัส'?'Code':x)):x);const LL=x=>LANG==='en'?tw(x||''):x;
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const t=[h,...(st.list||[]).map(d=>[d.code,d.title,d.branch,LL(TYPES[d.type]),LL(DEPTS[d.dept]),d.rev,d.effective,d.reviewDue,LL(ST[d.status]),d.owner,d.approver])].map(r=>r.map(q).join(',')).join('\n');
+  try{await navigator.clipboard.writeText(t);toast('คัดลอกทะเบียนเป็น CSV แล้ว — วางใน Excel ได้เลย')}catch(e){toast('คัดลอกไม่สำเร็จในเบราว์เซอร์นี้')}};
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const go=t.closest('[data-go]');if(go){const g=go.dataset.go;if(g.startsWith('#'))location.hash=g;else{st.status=g;$('#fStatus').value=g;renderReg()}return}
+  if(t.closest('[data-a2=clear]')){confirmBox('ลบข้อมูลตัวอย่าง','ลบเอกสารและคำขอที่เป็นข้อมูลสาธิตทั้งหมด เพื่อเริ่มลงทะเบียนเอกสารจริงของบริษัท','ลบข้อมูลตัวอย่าง',async()=>{for(const d of arr(st.docs).filter(x=>x.sample))await del('docs',d.id);for(const r of arr(st.reqs).filter(x=>x.sample))await del('requests',r.id);toast('ลบข้อมูลตัวอย่างแล้ว');return true});return}
+  if(t.closest('[data-view]')){openViewer();return}
+  if(t.closest('#vx')){closeViewer();return}
+  if(t.closest('#vzi')&&vDoc){vScale=Math.min(3,vScale*1.25);renderPdf();return}
+  if(t.closest('#vzo')&&vDoc){vScale=Math.max(.4,vScale/1.25);renderPdf();return}
+  const dlb=t.closest('[data-dl]');if(dlb){download(dlb.dataset.dl);return}
+  const ap=t.closest('[data-ap]');if(ap){approve(ap.dataset.ap);return}
+  const rj=t.closest('[data-rj]');if(rj){const r=st.reqs.get(rj.dataset.rj);form('ไม่อนุมัติคำขอ',`<label class="w">เหตุผลที่ไม่อนุมัติ<textarea name="note" required></textarea></label>`,'ยืนยัน',v=>put('requests',rj.dataset.rj,{...r,status:'rejected',note:v.note,decidedBy:st.me,decidedAt:Date.now()}));return}
+  const wd=t.closest('[data-wd]');if(wd){confirmBox('ถอนคำขอ','ต้องการถอนคำขอนี้ใช่ไหม','ถอนคำขอ',()=>del('requests',wd.dataset.wd));return}
+  const rv=t.closest('[data-rv]');if(rv){markReviewed(rv.dataset.rv);return}
+  const row=t.closest('tr[data-id]');if(row){openDrawer(row.dataset.id);return}
+  if(t.closest('#dx')||t.id==='scrim'){closeDrawer();return}
+  const d=st.open&&st.docs.get(st.open);if(!d)return;const id=st.open;
+  const cu=t.closest('[data-cu]'),cr=t.closest('[data-cr]');
+  if(cu){const c=[...d.copies];c[cu.dataset.cu]={...c[cu.dataset.cu],rev:d.rev,date:today()};put('docs',id,{...d,copies:c});toast('แจกสำเนาฉบับปัจจุบันแทนแล้ว');return}
+  if(cr){const c=[...d.copies];c.splice(cr.dataset.cr,1);put('docs',id,{...d,copies:c});return}
+  const a=t.closest('[data-a]')?.dataset.a;if(!a)return;
+  if(a==='edit')docForm(id);else if(a==='revise')reviseForm(id);else if(a==='reviewed')markReviewed(id);
+  else if(a==='reqrev')reqForm('revise',id);else if(a==='reqcan')reqForm('cancel',id);
+  else if(a==='obsolete')form('ยกเลิกเอกสาร',`<p class="w" style="margin:0">${esc(d.code)} จะถูกเปลี่ยนสถานะเป็น “ยกเลิก” และสำเนาที่แจกไปต้องเรียกคืนทั้งหมด</p><label class="w">เหตุผล<textarea name="r" required></textarea></label>`,'ยกเลิกเอกสาร',v=>put('docs',id,{...d,status:'obsolete',history:[...(d.history||[]),{rev:d.rev,date:today(),by:st.me,change:'ยกเลิกการใช้งาน: '+v.r}],updatedAt:Date.now()}));
+  else if(a==='delete')confirmBox('ลบเอกสารออกจากทะเบียน',`ลบ ${esc(d.code)} ${esc(d.title)} และประวัติทั้งหมดถาวร ย้อนกลับไม่ได้ (หากเลิกใช้ ควรใช้ “ยกเลิกเอกสาร” เพื่อเก็บประวัติไว้)`,'ลบถาวร',async()=>{const ok=await del('docs',id);if(ok)closeDrawer();return ok});
+  else if(a==='copy'){const p=$('#cpPlace').value.trim();if(!p){toast('ระบุจุดใช้งาน');return}const c=d.copies||[];put('docs',id,{...d,copies:[...c,{no:c.reduce((m,x)=>Math.max(m,Number(x.no)||0),0)+1,place:p,rev:d.rev,date:today()}]});toast('บันทึกการแจกสำเนาแล้ว')}
+});
+async function markReviewed(id){const d=st.docs.get(id);if(await put('docs',id,{...d,reviewDue:addY(today(),d.period||1),history:[...(d.history||[]),{rev:d.rev,date:today(),by:st.me,change:'ทบทวนแล้ว ไม่มีการเปลี่ยนแปลง'}],updatedAt:Date.now()}))toast(`${d.code} ทบทวนแล้ว — รอบถัดไป ${th(addY(today(),d.period||1))}`)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#vw').hidden){closeViewer();return}if(e.key==='Escape'&&st.open&&!$('#dlg').open)closeDrawer();if(e.key==='Enter'&&e.target.matches('tr[data-id]'))openDrawer(e.target.dataset.id)});
+addEventListener('hashchange',()=>{closeDrawer();render()});
+
+/* ---------- connect (Supabase) ---------- */
+let gmode='login';
+function gate(mode,msg,err){gmode=mode;$('#gate').hidden=false;
+  for(const el of document.querySelectorAll('#gate [data-g]'))el.hidden=!el.dataset.g.split(' ').includes(mode);
+  $('#gsb').textContent={login:'เข้าสู่ระบบ',signup:'สมัครใช้งาน',forgot:'ส่งลิงก์ตั้งรหัสผ่านใหม่',recover:'บันทึกรหัสผ่านใหม่'}[mode]||'';
+  $('#gf').hidden=['pending','config'].includes(mode);
+  const m=$('#gmsg');m.className='sub'+(err?' err':'');m.textContent=msg||{login:'ลงชื่อเข้าใช้ด้วยอีเมลของคุณ',signup:'สมัครแล้วรอผู้ควบคุมเอกสาร (DC) อนุมัติ จึงจะเห็นเอกสาร',forgot:'กรอกอีเมลที่ใช้สมัคร ระบบจะส่งลิงก์ตั้งรหัสผ่านใหม่ไปให้',recover:'ตั้งรหัสผ่านใหม่ (อย่างน้อย 6 ตัวอักษร)',pending:'บัญชีของคุณรอผู้ควบคุมเอกสาร (DC) อนุมัติ เมื่ออนุมัติแล้วกด “ตรวจสอบอีกครั้ง”',config:'ยังไม่ได้ตั้งค่าการเชื่อมต่อฐานข้อมูล — ใส่ค่า url และ anonKey ในไฟล์ config.js'}[mode]||'';
+  if(LANG==='en')trNode($('#gate'))}
+const ERR=e=>{const t=String(e&&e.message||e);return /Invalid login/i.test(t)?'อีเมลหรือรหัสผ่านไม่ถูกต้อง':/not confirmed/i.test(t)?'ยังไม่ได้ยืนยันอีเมล — เปิดลิงก์ยืนยันในกล่องจดหมายก่อน':/already registered/i.test(t)?'อีเมลนี้สมัครไว้แล้ว — เข้าสู่ระบบแทน':/Password should be/i.test(t)?'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร':/rate limit/i.test(t)?'ส่งอีเมลบ่อยเกินไป ลองใหม่ภายหลัง':'เกิดข้อผิดพลาด: '+t};
+$('#gf').onsubmit=async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),b=$('#gsb');b.disabled=true;
+  try{
+    if(gmode==='login'){const{data,error}=await sb.auth.signInWithPassword({email:v.email.trim(),password:v.password});if(error)throw error;await start(data.user)}
+    else if(gmode==='signup'){if(!v.name.trim()){gate('signup','กรุณากรอกชื่อ',1);return}
+      const{data,error}=await sb.auth.signUp({email:v.email.trim(),password:v.password,options:{data:{name:v.name.trim()}}});if(error)throw error;
+      if(data.session)await start(data.user);else gate('login','สมัครแล้ว — เปิดลิงก์ยืนยันในอีเมล แล้วกลับมาเข้าสู่ระบบ')}
+    else if(gmode==='forgot'){const{error}=await sb.auth.resetPasswordForEmail(v.email.trim(),{redirectTo:location.origin+location.pathname});if(error)throw error;gate('login','ส่งลิงก์ไปที่อีเมลแล้ว — เปิดลิงก์เพื่อตั้งรหัสผ่านใหม่')}
+    else if(gmode==='recover'){const{data,error}=await sb.auth.updateUser({password:v.password});if(error)throw error;toast('ตั้งรหัสผ่านใหม่แล้ว');await start(data.user)}
+  }catch(err){gate(gmode,ERR(err),1)}finally{b.disabled=false}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-gto]');if(t)gate(t.dataset.gto)});
+$('#glang').onclick=()=>setLang(LANG==='en'?'th':'en');
+$('#gout').onclick=$('#logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('#grefresh').onclick=async()=>{const{data}=await sb.auth.getUser();if(data.user)start(data.user)};
+async function fetchAll(t){let out=[],from=0;for(;;){const{data,error}=await sb.from(t).select('id,data').range(from,from+999);if(error)throw error;out=out.concat(data);if(data.length<1000)break;from+=1000}return out}
+async function loadProfiles(){const{data}=await sb.from('profiles').select('*');PROFILES=new Map((data||[]).map(p=>[p.id,p]));prof=PROFILES.get(st.me)||prof}
+async function loadAll(){const[d,r]=await Promise.all([fetchAll('docs'),fetchAll('requests'),loadProfiles()]);st.docs=new Map(d.map(x=>[x.id,x.data]));st.reqs=new Map(r.map(x=>[x.id,x.data]))}
+let chan=null;
+function subscribe(){if(chan)return;
+  const ap=(m,p)=>{if(p.eventType==='DELETE')m.delete(p.old.id);else m.set(p.new.id,p.new.data);render()};
+  chan=sb.channel('qms').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>ap(st.docs,p))
+    .on('postgres_changes',{event:'*',schema:'public',table:'requests'},p=>ap(st.reqs,p))
+    .on('postgres_changes',{event:'*',schema:'public',table:'profiles'},async p=>{if(p.new&&p.new.id===st.me&&p.new.role!==prof?.role){location.reload();return}await loadProfiles();render()})
+    .subscribe()}
+async function start(u){
+  st.me=u.id;
+  const{data:p,error}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();
+  if(error||!p){gate('pending','ไม่พบข้อมูลผู้ใช้ — ให้ผู้ดูแลตรวจว่ารันไฟล์ setup.sql แล้ว',1);return}
+  prof=p;if(p.role==='pending'){gate('pending');return}
+  st.canEdit=p.role==='dc';st.canReq=['contributor','dc'].includes(p.role);
+  $('#gate').hidden=true;banner('');
+  try{await loadAll()}catch(e){banner('โหลดข้อมูลไม่สำเร็จ: ไม่มีสิทธิ์เข้าถึง หรือการเชื่อมต่อขัดข้อง')}
+  st.mode='live';render();subscribe();
+}
+async function init(){
+  render();if(LANG==='en')trNode(document.body);
+  const C=window.QMS_CONFIG||{};
+  if(!window.supabase||!C.url||!C.anonKey||/YOUR|ใส่/.test(C.url+C.anonKey)){gate('config');return}
+  sb=supabase.createClient(C.url,C.anonKey);
+  sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>gate('recover'),0)});
+  if(/type=recovery/.test(location.hash))return;
+  const{data:{session}}=await sb.auth.getSession();
+  if(!session){gate('login');return}
+  await start(session.user);
+}
+init();
+}
+</script>
+</body>
+</html>
